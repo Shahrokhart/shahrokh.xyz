@@ -1,0 +1,22 @@
+{
+  "_note": "One list for every work on the site. Each item is stored once and appears in its section, the home page (if featured) and the archive. Images go in /media/<section>/. Copy the example in _example, fill it, and add it to items.",
+  "_example": {
+    "id": "unique-slug",
+    "section": "design | illustration | editorial-cartoons | photography | studio | exhibitions",
+    "category": "e.g. Poster Design",
+    "title": {"en": "", "fr": "", "fa": ""},
+    "year": 2024,
+    "image": "media/design/unique-slug.jpg",
+    "width": 1600,
+    "height": 2000,
+    "alt": {"en": "", "fr": "", "fa": ""},
+    "description": {"en": "", "fr": "", "fa": ""},
+    "client": "",
+    "technique": "",
+    "publication": "",
+    "featured": false,
+    "verified": false,
+    "approved": false
+  },
+  "items": []
+}

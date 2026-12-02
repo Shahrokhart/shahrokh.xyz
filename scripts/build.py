@@ -1,0 +1,242 @@
+"""Builds the static pages of shahrokh.xyz from one template.
+
+Run:  python3 scripts/build.py
+Pages are plain HTML so GitHub Pages can serve them; works are read at
+runtime from content/works.json, so adding a work never needs a rebuild.
+"""
+from pathlib import Path
+import html, json
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# Sections, in menu order. Categories come from the master sitemap.
+SECTIONS = [
+    ("design", "Design", "Identities, posters, books and print.", [
+        "Visual Identity", "Logo and Logotype", "Poster Design", "Book Design",
+        "Book and Magazine Covers", "Editorial Design", "Catalogues", "Brochures",
+        "Packaging", "Typography", "Advertising", "Art Direction",
+        "Exhibition Graphics", "Print Design"]),
+    ("illustration", "Illustration", "Conceptual drawings and visual humour.", [
+        "Conceptual Illustration", "Visual Humor", "Conceptual Cartoons",
+        "Non-political Cartoons", "Personal Artworks", "Hand-drawn Illustrations",
+        "Digital Illustrations", "Book Illustration", "Exhibition Artworks",
+        "Illustration Series"]),
+    ("editorial-cartoons", "Editorial Cartoons", "An independent archive of published cartoons.", [
+        "International Politics", "Human Rights", "Freedom of Expression",
+        "Social Issues", "War and Peace", "Environment", "Migration",
+        "Technology", "Economy", "Culture"]),
+    ("photography", "Photography", "Documentary, street and portrait series.", [
+        "Documentary", "Photojournalism", "Street Photography", "Portraits",
+        "Fine Art Photography", "Architecture", "Urban Life", "Visual Stories",
+        "Photography Series"]),
+    ("studio", "Studio", "Behind the work: sketches, process, ink on paper.", [
+        "Editorial Cartoon Process", "Traditional Drawing", "Ink on Paper",
+        "Sketchbooks", "Digital Illustration", "Graphic Design Process",
+        "Time-lapse Videos", "Work in Progress", "Print Preparation",
+        "Exhibition Installation", "Interviews", "Workshops", "Studio Archives"]),
+    ("exhibitions", "Exhibitions", "Solo, group and international shows.", [
+        "Current Exhibitions", "Upcoming Exhibitions", "Solo Exhibitions",
+        "Group Exhibitions", "International Exhibitions", "Past Exhibitions",
+        "Digital Catalogues"]),
+    ("shop", "Shop", "Prints and original works.", [
+        "Art Prints", "Fine Art Prints", "Signed Prints", "Limited Editions",
+        "Original Artworks", "Photography Prints", "Posters", "Framed Artworks",
+        "Exhibition Editions"]),
+]
+EXTRA = [("about", "About"), ("contact", "Contact")]
+SECONDARY = [("archive", "Archive", "Every work in one searchable index."),
+             ("journal", "Journal", "News, notes and articles."),
+             ("press", "Press", "Published works, interviews and coverage."),
+             ("licensing", "Licensing", "Editorial and commercial image licensing.")]
+
+E = html.escape
+
+
+def head(title, desc, p):
+    return f"""<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{p}assets/css/site.css">
+</head>
+<body data-root="{p}">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+"""
+
+
+def header(p, current):
+    items = [(s[0], s[1]) for s in SECTIONS] + EXTRA
+    menu = "".join(
+        f'<li><a href="{p}{slug}/" data-i18n="nav.{slug}"'
+        f'{" aria-current=page" if slug == current else ""}>{E(label)}</a></li>'
+        for slug, label in items)
+    descs = {s[0]: s[2] for s in SECTIONS}
+    descs.update({"about": "Biography, CV, awards and publications.", "contact": "Commissions and collaborations."})
+    over = "".join(
+        f'<li><a href="{p}{slug}/"><b data-i18n="nav.{slug}">{E(label)}</b>'
+        f'<small data-i18n="desc.{slug}">{E(descs[slug])}</small></a></li>'
+        for slug, label in items)
+    return f"""<header class="top"><div class="wrap">
+<a class="logo" href="{p}">Shahrokh Heidari</a>
+<nav aria-label="Main"><ul class="menu">{menu}</ul></nav>
+<div class="tools">
+<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="fa">فا</button></div>
+<button class="burger" type="button" aria-expanded="false" aria-controls="overlay" data-i18n="menu">Menu</button>
+</div></div></header>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu"><button class="close" type="button" data-i18n="close">Close</button><ol>{over}</ol></div>
+"""
+
+
+def footer(p):
+    links = [(s[0], s[1]) for s in SECTIONS] + EXTRA + [(s[0], s[1]) for s in SECONDARY]
+    lis = "".join(f'<li><a href="{p}{slug}/" data-i18n="nav.{slug}">{E(label)}</a></li>' for slug, label in links)
+    return f"""<footer class="foot"><div class="wrap">
+<div><b>Shahrokh Heidari</b><br><span data-site="location"></span><br><a data-site="email"></a></div>
+<ul>{lis}</ul>
+<div>© <span data-year></span> Shahrokh Heidari<br><span data-i18n="rights">All rights reserved.</span></div>
+</div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+<div class="bar"><span class="label" id="lb-count"></span><button type="button" id="lb-close" data-i18n="close">Close</button></div>
+<div class="stage"><img id="lb-img" alt=""></div>
+<div class="cap"><button type="button" id="lb-prev" data-i18n="prev">Previous</button><strong id="lb-title"></strong><span id="lb-meta"></span><button type="button" id="lb-next" data-i18n="next">Next</button></div>
+</div>
+<script src="{p}assets/js/site.js" defer></script>
+</body></html>
+"""
+
+
+def write(path, body):
+    f = ROOT / path
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(body, encoding="utf-8")
+
+
+def home():
+    p = ""
+    rows = "".join(
+        f'<li><a href="{slug}/"><b data-i18n="nav.{slug}">{E(label)}</b>'
+        f'<span class="d" data-i18n="desc.{slug}">{E(desc)}</span>'
+        f'<span class="n" data-count="{slug}"></span></a></li>'
+        for slug, label, desc, _ in SECTIONS)
+    body = head("Shahrokh Heidari — Graphic Design & Illustration",
+                "Shahrokh Heidari, graphic designer and illustrator based in Reims, France.", p)
+    body += header(p, "")
+    body += f"""<main id="main" class="wrap">
+<section class="hero">
+<p class="lede" data-site="intro"></p>
+<p class="meta"><span data-i18n="role">Graphic designer · Illustrator · Editorial cartoonist</span><br><span data-site="location"></span></p>
+</section>
+<ol class="index">{rows}</ol>
+<section class="band split" data-show-if="published_in">
+<p class="label" data-i18n="published">Published in</p>
+<ul class="press" data-site="published_in"></ul>
+</section>
+<section class="band split">
+<p class="label" data-i18n="commissions">Commissions &amp; collaborations</p>
+<div><a class="mail" data-site="email"></a></div>
+</section>
+</main>
+"""
+    body += footer(p)
+    write("index.html", body)
+
+
+def section(slug, label, desc, cats):
+    p = "../"
+    catlist = "".join(f"<li>{E(c)}</li>" for c in cats)
+    shop_note = ""
+    if slug == "shop":
+        shop_note = '<p class="note" data-i18n="shop.note">The shop is being prepared. Prints, editions and originals will be listed here once printing and payment are set up. Until then, write for any work you would like to acquire.</p>'
+    body = head(f"{label} — Shahrokh Heidari", desc, p) + header(p, slug)
+    body += f"""<main id="main" class="wrap">
+<div class="page-head"><h1 data-i18n="nav.{slug}">{E(label)}</h1><p data-i18n="desc.{slug}">{E(desc)}</p>{shop_note}</div>
+<div class="toolbar" hidden><div class="chips" role="group" aria-label="Filter"></div>
+<div class="modes" role="group" aria-label="View"><button type="button" data-mode="grid" aria-pressed="true" data-i18n="grid">Grid</button><button type="button" data-mode="index" aria-pressed="false" data-i18n="indexv">Index</button></div></div>
+<div id="works" data-section="{slug}"></div>
+<div class="empty" id="empty" hidden>
+<b data-i18n="empty.t">Works are being added.</b>
+<p data-i18n="empty.p">This section will show its works as they are published. It is organised into:</p>
+<ul class="cats">{catlist}</ul>
+</div>
+</main>
+"""
+    body += footer(p)
+    write(f"{slug}/index.html", body)
+
+
+def secondary(slug, label, desc):
+    p = "../"
+    body = head(f"{label} — Shahrokh Heidari", desc, p) + header(p, slug)
+    body += f"""<main id="main" class="wrap">
+<div class="page-head"><h1 data-i18n="nav.{slug}">{E(label)}</h1><p data-i18n="desc.{slug}">{E(desc)}</p></div>
+<div id="works" data-section="{'*' if slug == 'archive' else slug}"></div>
+<div class="empty" id="empty" hidden><b data-i18n="empty.t">Works are being added.</b><p data-i18n="soon">This page will be filled as content is approved.</p></div>
+</main>
+"""
+    body += footer(p)
+    write(f"{slug}/index.html", body)
+
+
+def about():
+    p = "../"
+    body = head("About — Shahrokh Heidari", "Biography, CV, awards and publications.", p) + header(p, "about")
+    body += """<main id="main" class="wrap">
+<div class="page-head"><h1 data-i18n="nav.about">About</h1><p data-site="intro"></p></div>
+<section class="split band" style="padding-top:0">
+<p class="label" data-i18n="cv">Curriculum vitae</p>
+<ul class="facts">
+<li><span data-i18n="based">Based in</span><span data-site="location"></span></li>
+<li><span data-i18n="published">Published in</span><span data-site="published_in_inline"></span></li>
+<li><span data-i18n="bio">Biography</span><span class="label" data-i18n="soon">This page will be filled as content is approved.</span></li>
+<li><span data-i18n="awards">Awards</span><span class="label" data-i18n="soon">This page will be filled as content is approved.</span></li>
+<li><span data-i18n="exh">Exhibition history</span><span class="label" data-i18n="soon">This page will be filled as content is approved.</span></li>
+</ul>
+</section>
+</main>
+"""
+    body += footer(p)
+    write("about/index.html", body)
+
+
+def contact():
+    p = "../"
+    kinds = ["Graphic Design Commission", "Illustration Commission", "Editorial Commission",
+             "Art Direction", "Photography", "Artwork Purchase", "Exhibition Invitation",
+             "Gallery Collaboration", "Image Licensing", "Press Interview", "Workshop", "General Inquiry"]
+    lis = "".join(f"<li>{E(k)}</li>" for k in kinds)
+    body = head("Contact — Shahrokh Heidari", "Commissions and collaborations.", p) + header(p, "contact")
+    body += f"""<main id="main" class="wrap">
+<div class="page-head"><h1 data-i18n="nav.contact">Contact</h1><p data-i18n="desc.contact">Commissions and collaborations.</p></div>
+<a class="mail" data-site="email"></a>
+<ul class="kinds">{lis}</ul>
+<p class="note" data-i18n="form.note">A contact form with attachments will be added once a form service is chosen. For now, please write directly.</p>
+</main>
+"""
+    body += footer(p)
+    write("contact/index.html", body)
+
+
+def notfound():
+    p = "/"
+    body = head("Page not found — Shahrokh Heidari", "Page not found.", p) + header(p, "")
+    body += """<main id="main" class="wrap"><div class="page-head"><h1>404</h1><p data-i18n="nf">This page does not exist.</p></div></main>"""
+    body += footer(p)
+    write("404.html", body)
+
+
+if __name__ == "__main__":
+    home()
+    for s in SECTIONS:
+        section(*s)
+    for s in SECONDARY:
+        secondary(*s)
+    about(); contact(); notfound()
+    print("built", len(SECTIONS) + len(SECONDARY) + 4, "pages")
