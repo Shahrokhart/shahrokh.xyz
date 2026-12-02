@@ -16,7 +16,7 @@ SECTIONS = [
         "Book and Magazine Covers", "Editorial Design", "Catalogues", "Brochures",
         "Packaging", "Typography", "Advertising", "Art Direction",
         "Exhibition Graphics", "Print Design"]),
-    ("illustration", "Illustration", "Conceptual drawings and visual humour.", [
+    ("illustration", "Illustration", "Conceptual cartoons, drawings and visual humour.", [
         "Conceptual Illustration", "Visual Humor", "Conceptual Cartoons",
         "Non-political Cartoons", "Personal Artworks", "Hand-drawn Illustrations",
         "Digital Illustrations", "Book Illustration", "Exhibition Artworks",
@@ -25,6 +25,8 @@ SECTIONS = [
         "International Politics", "Human Rights", "Freedom of Expression",
         "Social Issues", "War and Peace", "Environment", "Migration",
         "Technology", "Economy", "Culture"]),
+    ("covers", "Covers", "Works published as book, magazine and festival covers.", [
+        "Book Covers", "Magazine Covers", "Festival Catalogues"]),
     ("photography", "Photography", "Documentary, street and portrait series.", [
         "Documentary", "Photojournalism", "Street Photography", "Portraits",
         "Fine Art Photography", "Architecture", "Urban Life", "Visual Stories",
