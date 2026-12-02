@@ -74,23 +74,25 @@ def head(title, desc, p):
 
 def header(p, current):
     items = [(s[0], s[1]) for s in SECTIONS] + EXTRA
-    menu = "".join(
-        f'<li><a href="{p}{slug}/" data-i18n="nav.{slug}"'
-        f'{" aria-current=page" if slug == current else ""}>{E(label)}</a></li>'
-        for slug, label in items)
+    labels = dict(items + [(x[0], x[1]) for x in SECONDARY])
     descs = {s[0]: s[2] for s in SECTIONS}
     descs.update({"about": "Biography, CV, awards and publications.", "contact": "Commissions and collaborations."})
     over = "".join(
-        f'<li><a href="{p}{slug}/"><b data-i18n="nav.{slug}">{E(label)}</b>'
-        f'<small data-i18n="desc.{slug}">{E(descs[slug])}</small></a></li>'
+        f'<li><a href="{p}{slug}/"{" aria-current=page" if slug == current else ""}><b>{E(label)}</b>'
+        f'<small>{E(descs[slug])}</small></a></li>'
         for slug, label in items)
-    return f"""<header class="top"><div class="wrap">
-<a class="logo" href="{p}">Shahrokh Heidari</a>
-<nav aria-label="Main"><ul class="menu">{menu}</ul></nav>
-<div class="tools">
-<button class="burger" type="button" aria-expanded="false" aria-controls="overlay" data-i18n="menu">Menu</button>
-</div></div></header>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu"><button class="close" type="button" data-i18n="close">Close</button><ol>{over}</ol></div>
+    minor = "".join(f'<li><a href="{p}{x[0]}/">{E(x[1])}</a></li>' for x in SECONDARY)
+    sub = f'<em>{E(labels[current])}</em>' if current in labels else ""
+    return f"""<header class="top"><div class="bar">
+<a class="logo" href="{p}">Shahrokh Heidari{sub}</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="overlay">Menu</button>
+</div></header>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu">
+<div class="bar"><a class="logo" href="{p}">Shahrokh Heidari</a><button class="close" type="button">Close</button></div>
+<ol>{over}</ol>
+<ul class="minor">{minor}</ul>
+<p class="ov-mail"><a data-site="email"></a></p>
+</div>
 """
 
 
@@ -120,26 +122,30 @@ def write(path, body):
 
 def home():
     p = ""
-    rows = "".join(
-        f'<li><a href="{slug}/"><b data-i18n="nav.{slug}">{E(label)}</b>'
-        f'<span class="d" data-i18n="desc.{slug}">{E(desc)}</span>'
-        f'<span class="n" data-count="{slug}"></span></a></li>'
-        for slug, label, desc, _ in SECTIONS)
+    tiles = "".join(
+        f'<a class="tile{" big" if i < 2 else ""}" href="{slug}/"><div class="tile-img" data-tile="{slug}"><span class="tile-word">{E(label)}</span></div>'
+        f'<div class="tile-txt"><span class="label">{E(desc)}</span><h2>{E(label)}</h2><span class="go">Explore <span class="n" data-count="{slug}"></span></span></div></a>'
+        for i, (slug, label, desc, _) in enumerate(SECTIONS))
     body = head("Shahrokh Heidari — Graphic Design & Illustration",
                 "Shahrokh Heidari, graphic designer and illustrator based in Reims, France.", p)
     body += header(p, "")
-    body += f"""<main id="main" class="wrap">
-<section class="hero">
-<p class="lede" data-site="intro"></p>
-<p class="meta"><span data-i18n="role">Graphic designer · Illustrator · Editorial cartoonist</span><br><span data-site="location"></span></p>
+    body += f"""<main id="main">
+<section class="hero" id="hero" hidden aria-label="Selected works">
+<div class="slides" id="slides"></div>
+<button class="hero-prev" type="button" aria-label="Previous">←</button><button class="hero-next" type="button" aria-label="Next">→</button>
+<p class="hero-cap" id="hero-cap"></p>
 </section>
-<ol class="index">{rows}</ol>
-<section class="band split" data-show-if="published_in">
-<p class="label" data-i18n="published">Published in</p>
+<section class="intro wrap">
+<p class="lede" data-site="intro"></p>
+<p class="meta">Graphic designer · Illustrator · Editorial cartoonist<br><span data-site="location"></span></p>
+</section>
+<section class="tiles wrap">{tiles}</section>
+<section class="band split wrap" data-show-if="published_in">
+<p class="label">Published in</p>
 <ul class="press" data-site="published_in"></ul>
 </section>
-<section class="band split">
-<p class="label" data-i18n="commissions">Commissions &amp; collaborations</p>
+<section class="band split wrap">
+<p class="label">Commissions &amp; collaborations</p>
 <div><a class="mail" data-site="email"></a></div>
 </section>
 </main>
@@ -157,8 +163,10 @@ def section(slug, label, desc, cats):
     body = head(f"{label} — Shahrokh Heidari", desc, p) + header(p, slug)
     body += f"""<main id="main" class="wrap">
 <div class="page-head"><h1 data-i18n="nav.{slug}">{E(label)}</h1><p data-i18n="desc.{slug}">{E(desc)}</p>{shop_note}</div>
-<div class="toolbar" hidden><div class="chips" role="group" aria-label="Filter"></div>
-<div class="modes" role="group" aria-label="View"><button type="button" data-mode="grid" aria-pressed="true" data-i18n="grid">Grid</button><button type="button" data-mode="index" aria-pressed="false" data-i18n="indexv">Index</button></div></div>
+<button class="ftab toolbar" type="button" aria-expanded="false" aria-controls="fpanel" hidden>Filter</button>
+<aside class="fpanel" id="fpanel" aria-label="Filter" hidden><button class="fclose" type="button">Close</button>
+<div class="chips" role="group" aria-label="Category"></div>
+<div class="modes" role="group" aria-label="View"><button type="button" data-mode="grid" aria-pressed="true">Grid</button><button type="button" data-mode="index" aria-pressed="false">Index</button></div></aside>
 <div id="works" data-section="{slug}"></div>
 <div class="empty" id="empty" hidden>
 <b data-i18n="empty.t">Works are being added.</b>

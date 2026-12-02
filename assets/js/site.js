@@ -8,7 +8,35 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt
 
 let site = null, works = [];
 
-function render(){ fillSite(); renderCounts(); renderWorks(); }
+function render(){ fillSite(); renderCounts(); renderWorks(); renderHome(); }
+
+function renderHome(){
+  const all = live();
+  document.querySelectorAll("[data-tile]").forEach(el => {
+    if (el.querySelector("img")) return;
+    const sec = all.filter(w => w.section === el.dataset.tile);
+    const w = sec.find(x => x.featured) || sec[0];
+    if (w) el.insertAdjacentHTML("beforeend", `<img src="${esc(root + w.image)}" alt="${esc(pick(w.alt) || pick(w.title))}" loading="lazy" decoding="async">`);
+  });
+  const hero = document.getElementById("hero"); if (!hero) return;
+  const feat = all.filter(w => w.featured);
+  hero.hidden = feat.length === 0; if (!feat.length) return;
+  const box = document.getElementById("slides"), cap = document.getElementById("hero-cap");
+  box.innerHTML = feat.map(w => `<div class="slide"><img src="${esc(root + w.image)}" alt="${esc(pick(w.alt) || pick(w.title))}"></div>`).join("");
+  const idx = () => Math.round(box.scrollLeft / box.clientWidth);
+  const label = () => { const w = feat[idx()]; cap.textContent = w ? [pick(w.title), w.year].filter(Boolean).join(", ") : ""; };
+  const go = d => { const n = (idx() + d + feat.length) % feat.length; box.scrollTo({left: n * box.clientWidth}); };
+  hero.querySelector(".hero-prev").onclick = () => go(-1);
+  hero.querySelector(".hero-next").onclick = () => go(1);
+  box.onscroll = label; label();
+  hero.querySelectorAll("button").forEach(b => b.hidden = feat.length < 2);
+}
+
+// filter panel
+const ftab = document.querySelector(".ftab"), fpanel = document.getElementById("fpanel");
+const setF = open => { if (!fpanel) return; fpanel.hidden = !open; ftab.setAttribute("aria-expanded", open); if (open) fpanel.querySelector(".fclose").focus(); };
+ftab && ftab.addEventListener("click", () => setF(true));
+fpanel && fpanel.querySelector(".fclose").addEventListener("click", () => setF(false));
 
 function fillSite(){
   if (!site) return;
@@ -82,6 +110,7 @@ if (lb) {
 document.addEventListener("keydown", e => {
   if (lb && lb.hasAttribute("data-open")) { if (e.key === "Escape") closeLb(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); return; }
   if (e.key === "Escape" && ov && ov.hasAttribute("data-open")) setMenu(false);
+  if (e.key === "Escape" && fpanel && !fpanel.hidden) setF(false);
 });
 
 document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
