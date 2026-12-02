@@ -4,21 +4,54 @@
   "location": "Reims, France",
   "email": "shahrokhpix@hotmail.com",
   "_email_note": "Taken from the CV. Replace with the professional address once it exists (sitemap: contact.direct_email.address).",
-  "intro": {
-    "en": "Graphic designer and illustrator. Visual identities, posters, books and print — and drawings that think.",
-    "fr": "Graphiste et illustrateur. Identités visuelles, affiches, livres et imprimés — et des dessins qui pensent.",
-    "fa": "طراح گرافیک و تصویرگر. هویت بصری، پوستر، کتاب و طراحی چاپی — و طراحی‌هایی که فکر می‌کنند."
-  },
-  "published_in": ["Le Monde", "Courrier International", "Charlie Hebdo", "TV5 Monde"],
+  "intro": "Graphic designer and illustrator. Visual identities, posters, books and print — and drawings that think.",
+  "published_in": [
+    "Le Monde",
+    "Courrier International",
+    "Charlie Hebdo",
+    "TV5 Monde"
+  ],
   "_published_in_note": "From the CV. Verify each and add links in content/publications later.",
   "social": [
-    {"platform": "Instagram", "category": "Editorial Cartoons", "url": null},
-    {"platform": "Instagram", "category": "Illustration", "url": null},
-    {"platform": "Instagram", "category": "Photography", "url": null},
-    {"platform": "Instagram", "category": "Graphic Design", "url": null},
-    {"platform": "YouTube", "category": "Creative Process", "url": null},
-    {"platform": "TikTok", "category": "Process Videos", "url": null},
-    {"platform": "LinkedIn", "category": "Professional Profile", "url": null},
-    {"platform": "X", "category": "Editorial and Professional Activity", "url": null}
+    {
+      "platform": "Instagram",
+      "category": "Editorial Cartoons",
+      "url": null
+    },
+    {
+      "platform": "Instagram",
+      "category": "Illustration",
+      "url": null
+    },
+    {
+      "platform": "Instagram",
+      "category": "Photography",
+      "url": null
+    },
+    {
+      "platform": "Instagram",
+      "category": "Graphic Design",
+      "url": null
+    },
+    {
+      "platform": "YouTube",
+      "category": "Creative Process",
+      "url": null
+    },
+    {
+      "platform": "TikTok",
+      "category": "Process Videos",
+      "url": null
+    },
+    {
+      "platform": "LinkedIn",
+      "category": "Professional Profile",
+      "url": null
+    },
+    {
+      "platform": "X",
+      "category": "Editorial and Professional Activity",
+      "url": null
+    }
   ]
 }

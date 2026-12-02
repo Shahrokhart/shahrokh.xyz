@@ -2,7 +2,7 @@
 VOICE: quiet gallery wall — the work speaks, the type frames it
 IDEA: a printed exhibition index: big typographic entries, white walls, captions like museum labels
 PICTURE: the artworks themselves at their true proportions; until they arrive, the typographic index is the picture
-COLOUR and TYPE: white paper, near-black ink, one accent kept as a variable (to be chosen with the artist); Inter Tight, Vazirmatn for Persian
+COLOUR and TYPE: white paper, near-black ink, one accent kept as a variable (to be chosen with the artist); Inter Tight
 LAYOUT: asymmetric editorial grid, generous margins, masonry galleries with no cropping, full-screen type menu on small screens
 */
 :root{
@@ -12,7 +12,6 @@ LAYOUT: asymmetric editorial grid, generous margins, masonry galleries with no c
   --pad:max(5vw,20px); --max:1440px;
   --f:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-:root[lang=fa]{--f:"Vazirmatn","Inter Tight",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip}
@@ -33,9 +32,7 @@ img{max-width:100%;height:auto;display:block}
 .menu a:hover,.menu a[aria-current=page]{color:var(--ink)}
 .menu a[aria-current=page]{text-decoration:underline}
 .tools{display:flex;gap:6px;align-items:center}
-.lang{display:flex;white-space:nowrap}
-.lang button,.burger{font:inherit;font-size:14px;background:none;border:0;color:var(--mute);min-height:44px;min-width:36px;cursor:pointer;padding:0 4px}
-.lang button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.burger{font:inherit;font-size:14px;background:none;border:0;color:var(--mute);min-height:44px;min-width:36px;cursor:pointer;padding:0 4px}
 .burger{display:none;color:var(--ink);font-size:15px}
 .overlay{position:fixed;inset:0;background:var(--paper);z-index:40;display:none;overflow:auto;padding:24px var(--pad) 48px}
 .overlay[data-open]{display:block}

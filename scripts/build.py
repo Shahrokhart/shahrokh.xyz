@@ -64,7 +64,7 @@ def head(title, desc, p):
 <meta property="og:description" content="{E(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/css/site.css">
 </head>
 <body data-root="{p}">
@@ -88,7 +88,6 @@ def header(p, current):
 <a class="logo" href="{p}">Shahrokh Heidari</a>
 <nav aria-label="Main"><ul class="menu">{menu}</ul></nav>
 <div class="tools">
-<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="fa">فا</button></div>
 <button class="burger" type="button" aria-expanded="false" aria-controls="overlay" data-i18n="menu">Menu</button>
 </div></div></header>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu"><button class="close" type="button" data-i18n="close">Close</button><ol>{over}</ol></div>

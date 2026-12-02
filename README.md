@@ -6,7 +6,7 @@ Website of Shahrokh Heidari — graphic designer and illustrator. Static site se
 - `content/site.json` — name, email, intro (en/fr/fa), publications, social links
 - `content/works.json` — every work, stored once. Copy `_example`, fill it, add to `items`. Images go in `media/<section>/`.
   A work shows only when it has an `image` and `approved` is not `false`.
-- `assets/css/site.css`, `assets/js/site.js` — design system, galleries, viewer, languages (EN / FR / فا with RTL)
+- `assets/css/site.css`, `assets/js/site.js` — design system, galleries, viewer
 - `scripts/build.py` — regenerates the HTML pages (`python3 scripts/build.py`). Not needed when only adding works.
 
 ## Phase status (master sitemap)
