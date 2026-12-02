@@ -109,7 +109,7 @@ def footer(p):
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer">
 <div class="bar"><span class="label" id="lb-count"></span><button type="button" id="lb-close" data-i18n="close">Close</button></div>
 <div class="stage"><img id="lb-img" alt=""></div>
-<div class="cap"><button type="button" id="lb-prev" data-i18n="prev">Previous</button><strong id="lb-title"></strong><span id="lb-meta"></span><button type="button" id="lb-next" data-i18n="next">Next</button></div>
+<div class="cap"><button type="button" id="lb-prev" data-i18n="prev">Previous</button><div class="lbt"><strong id="lb-title"></strong><span id="lb-meta"></span><p id="lb-desc"></p></div><button type="button" id="lb-next" data-i18n="next">Next</button></div>
 </div>
 <script src="{p}assets/js/site.js" defer></script>
 </body></html>
@@ -204,9 +204,11 @@ def about():
 <ul class="facts">
 <li><span data-i18n="based">Based in</span><span data-site="location"></span></li>
 <li><span data-i18n="published">Published in</span><span data-site="published_in_inline"></span></li>
-<li><span data-i18n="bio">Biography</span><span class="label" data-i18n="soon">This page will be filled as content is approved.</span></li>
-<li><span data-i18n="awards">Awards</span><span class="label" data-i18n="soon">This page will be filled as content is approved.</span></li>
-<li><span data-i18n="exh">Exhibition history</span><span class="label" data-i18n="soon">This page will be filled as content is approved.</span></li>
+<li><span>Biography</span><span>Born in 1978 in Ahvaz, southern Iran, Shahrokh Heidari grew up through revolution and war; his school bus stop stood beside Karoun prison, known for its public executions. For more than three decades he has worked at the crossing of political satire, social critique and visual resistance, in a hyperrealist, conceptual style where irony and absurdity meet political depth. In exile since 2012, he now lives and works in Reims, France.</span></li>
+<li><span>Awards</span><span>More than 120 international prizes in editorial cartooning, graphic art and documentary photography, including the Grand Prix of Euro-Kartoenale 2025 (Belgium), naming him best European cartoonist of the year, and two Aydın Doğan International Cartoon Competition prizes (Turkey, 2019 and 2020). Awarded in France, Italy, Croatia, Japan, South Korea, Iran, Turkey, Poland, Bosnia, Montenegro and elsewhere.</span></li>
+<li><span>Exhibitions</span><span>More than 150 group exhibitions in 24 countries and several solo shows. Most recently <em>Vivre entre les lignes</em> (Living Between the Lines), 36 works, Galerie Parallèle, Reims, 25 April – 26 May 2025.</span></li>
+<li><span>Publications</span><span>Le Monde, Courrier International, Le Monde diplomatique – Moyen-Orient, Siné Mensuel, Charlie Hebdo, Revue 360°; Iranian titles including Hamshahri, Neshat, Shargh, Tavaana, Nakhl and Hamsayeh (several later banned); online with al-Araby al-Jadeed, Radio Farda, BBC Persian, TV5 Monde, Arte and IranWire.</span></li>
+<li><span>Technique</span><span>Press drawings in black ink with steel nibs and dense hatching; digital works painted on iPad in Procreate, with figures and settings often modelled in 3D first.</span></li>
 <li><span>Elsewhere</span><ul class="social" data-site="social"></ul></li>
 </ul>
 </section>

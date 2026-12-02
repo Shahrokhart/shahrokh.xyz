@@ -105,7 +105,7 @@ const lb = document.getElementById("lb"); let cur = 0, lastFocus = null;
 function showLb(){ const w = shown[cur]; if (!w) return;
   const img = document.getElementById("lb-img"); img.src = root + w.image; img.alt = pick(w.alt) || pick(w.title);
   document.getElementById("lb-title").textContent = pick(w.title);
-  document.getElementById("lb-meta").textContent = [w.category, w.technique, w.year].filter(Boolean).join(" · ");
+  document.getElementById("lb-meta").textContent = [w.category, w.technique, w.year].filter(Boolean).join(" · "); const ld=document.getElementById("lb-desc"); if (ld) ld.textContent = pick(w.description);
   document.getElementById("lb-count").textContent = `${cur + 1} / ${shown.length}`; }
 function openLb(i){ cur = i; lastFocus = document.activeElement; lb.setAttribute("data-open",""); document.body.style.overflow = "hidden"; showLb(); document.getElementById("lb-close").focus(); }
 function closeLb(){ lb.removeAttribute("data-open"); document.body.style.overflow = ""; lastFocus && lastFocus.focus(); }
