@@ -6,7 +6,7 @@ const pick = v => (v && typeof v === "object") ? (v.en || "") : (v || "");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
 
-let site = null, works = [];
+let site = null, works = [], catOrder = {};
 
 function render(){ fillSite(); renderCounts(); renderWorks(); renderHome(); }
 
@@ -16,7 +16,7 @@ function renderHome(){
     if (el.querySelector("img")) return;
     const sec = all.filter(w => w.section === el.dataset.tile);
     const w = sec.find(x => x.featured) || sec[0];
-    if (w) el.insertAdjacentHTML("beforeend", `<img src="${esc(root + w.image)}" alt="${esc(pick(w.alt) || pick(w.title))}" loading="lazy" decoding="async">`);
+    if (w) el.insertAdjacentHTML("beforeend", `<img src="${esc(root + (w.thumb || w.image))}" alt="${esc(pick(w.alt) || pick(w.title))}" loading="lazy" decoding="async">`);
   });
   const hero = document.getElementById("hero"); if (!hero) return;
   const feat = all.filter(w => w.featured);
@@ -52,6 +52,7 @@ function fillSite(){
   document.querySelectorAll("[data-show-if]").forEach(el => { const v = site[el.dataset.showIf]; el.hidden = !(v && v.length); });
 }
 
+const titleOf = w => pick(w.title) || "Untitled";
 const live = () => works.filter(w => w.approved !== false && w.image);
 
 function renderCounts(){
@@ -73,10 +74,18 @@ function renderWorks(){
   const cats = [...new Set(list.map(w => w.category).filter(Boolean))];
   const chips = document.querySelector(".chips");
   if (chips) chips.innerHTML = [null, ...cats].map(c => `<button type="button" data-cat="${esc(c ?? "")}" aria-pressed="${c === cat}">${esc(c ?? t("all"))}</button>`).join("");
-  shown = list.filter(w => !cat || w.category === cat);
+  // group by category, and within each group put works of the same orientation side by side
+  const order = (catOrder[sec] || []).concat(cats.filter(c => !(catOrder[sec] || []).includes(c)));
+  const orient = w => (w.width && w.height && w.width > w.height * 1.1) ? 1 : 0;
+  const groups = order.filter(c => !cat || c === cat).map(c => ({c, items: list.filter(w => w.category === c).sort((a,b) => orient(a) - orient(b))})).filter(g => g.items.length);
+  const loose = list.filter(w => !w.category && !cat);
+  if (loose.length) groups.push({c: "", items: loose});
+  shown = groups.flatMap(g => g.items);
+  let i = 0;
+  const fig = w => { const k = i++; return `<figure class="${orient(w) ? "wide" : "tall"}"><button type="button" data-i="${k}" aria-label="${esc(titleOf(w))}"><img src="${esc(root + (w.thumb || w.image))}" ${w.width ? `width="${+w.width}" height="${+w.height}"` : ""} alt="${esc(pick(w.alt) || pick(w.title))}" loading="lazy" decoding="async"></button>${(pick(w.title) || w.year) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; };
   box.innerHTML = mode === "grid"
-    ? `<div class="grid">${shown.map((w,i) => `<figure><button type="button" data-i="${i}" aria-label="${esc(pick(w.title))}"><img src="${esc(root + w.image)}" ${w.width ? `width="${+w.width}" height="${+w.height}"` : ""} alt="${esc(pick(w.alt) || pick(w.title))}" loading="lazy" decoding="async"></button><figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption></figure>`).join("")}</div>`
-    : `<ol class="list">${shown.map((w,i) => `<li><a href="#" data-i="${i}">${esc(pick(w.title))}</a><span>${esc(w.category || "")}</span><span>${esc(w.year ?? "")}</span></li>`).join("")}</ol>`;
+    ? groups.map(g => `<section class="group">${g.c && groups.length > 1 ? `<h2 class="grp">${esc(g.c)} <span>${g.items.length}</span></h2>` : ""}<div class="grid">${g.items.map(fig).join("")}</div></section>`).join("")
+    : `<ol class="list">${shown.map((w,k) => `<li><a href="#" data-i="${k}">${esc(titleOf(w))}</a><span>${esc(w.category || "")}</span><span>${esc(w.year ?? "")}</span></li>`).join("")}</ol>`;
 }
 
 document.addEventListener("click", e => {
@@ -85,7 +94,7 @@ document.addEventListener("click", e => {
   const w = e.target.closest("#works [data-i]"); if (w) { e.preventDefault(); openLb(+w.dataset.i); }
 });
 
-// mobile menu
+// menu
 const ov = document.getElementById("overlay"), burger = document.querySelector(".burger");
 const setMenu = open => { if (!ov) return; open ? ov.setAttribute("data-open","") : ov.removeAttribute("data-open"); burger && burger.setAttribute("aria-expanded", open); document.body.style.overflow = open ? "hidden" : ""; if (open) ov.querySelector(".close").focus(); };
 burger && burger.addEventListener("click", () => setMenu(true));
@@ -120,5 +129,5 @@ document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date
 Promise.all([
   fetch(root + "content/site.json").then(r => r.json()).catch(() => null),
   fetch(root + "content/works.json").then(r => r.json()).catch(() => ({items: []}))
-]).then(([s, w]) => { site = s; works = (w && w.items) || []; render(); });
+]).then(([s, w]) => { site = s; works = (w && w.items) || []; catOrder = (w && w.category_order) || {}; render(); });
 }

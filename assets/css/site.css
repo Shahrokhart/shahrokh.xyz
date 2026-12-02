@@ -151,3 +151,8 @@ figcaption span{color:var(--mute);white-space:nowrap}
 @media(max-width:780px){.about-head{grid-template-columns:minmax(0,1fr)}.portrait{margin-top:0}}
 .facts .social li{display:block;padding:0;border:0}
 .wrap > .band{padding-inline:0}
+
+.group{margin-bottom:clamp(64px,9vw,140px)}
+.grp{font-size:clamp(26px,3vw,40px);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:clamp(28px,4vw,56px)}
+.grp span{font-size:15px;color:var(--mute);font-weight:400;letter-spacing:0;vertical-align:middle}
+.grid{align-items:center}
