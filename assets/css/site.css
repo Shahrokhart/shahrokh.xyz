@@ -138,3 +138,16 @@ figcaption span{color:var(--mute);white-space:nowrap}
   .hero{height:62vh}
 }
 @media(prefers-reduced-motion:reduce){.tile-img img{transition:none}.slides{scroll-behavior:auto}}
+
+.about-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end;padding-bottom:clamp(36px,5vw,72px)}
+.about-head .page-head{padding-bottom:0}
+.portrait{margin:clamp(40px,8vw,120px) 0 0}
+.portrait img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--wash)}
+.social{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.social a{display:inline-flex;min-height:32px;align-items:center;text-decoration:none;color:var(--ink)}
+.social a span{color:var(--mute);margin-inline-start:4px}
+.social a:hover{font-style:italic}
+.social.big{margin-top:36px;font-size:19px}
+@media(max-width:780px){.about-head{grid-template-columns:minmax(0,1fr)}.portrait{margin-top:0}}
+.facts .social li{display:block;padding:0;border:0}
+.wrap > .band{padding-inline:0}

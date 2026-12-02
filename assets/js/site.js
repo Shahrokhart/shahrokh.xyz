@@ -44,6 +44,8 @@ function fillSite(){
     const k = el.dataset.site;
     if (k === "email") { if (site.email) { el.textContent = site.email; el.href = "mailto:" + site.email; } else el.hidden = true; }
     else if (k === "published_in") el.innerHTML = (site.published_in || []).map(x => `<li>${esc(x)}</li>`).join("");
+    else if (k === "portrait") { if (site.portrait) el.src = root + site.portrait; else el.closest("figure").hidden = true; }
+    else if (k === "social") el.innerHTML = (site.social || []).filter(x => x.url).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}<span> — ${esc(x.category)}</span></a></li>`).join("");
     else if (k === "published_in_inline") el.textContent = (site.published_in || []).join(", ");
     else el.textContent = pick(site[k]);
   });

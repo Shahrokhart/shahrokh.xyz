@@ -16,21 +16,31 @@
     {
       "platform": "Instagram",
       "category": "Editorial Cartoons",
-      "url": null
-    },
-    {
-      "platform": "Instagram",
-      "category": "Illustration",
-      "url": null
+      "url": "https://www.instagram.com/shahrokhheidariii/"
     },
     {
       "platform": "Instagram",
       "category": "Photography",
-      "url": null
+      "url": "https://www.instagram.com/shahrokhheidarii/"
     },
     {
       "platform": "Instagram",
       "category": "Graphic Design",
+      "url": "https://www.instagram.com/shahrokhpix/"
+    },
+    {
+      "platform": "Behance",
+      "category": "Graphic Design",
+      "url": "https://www.behance.net/shahrokhheidari"
+    },
+    {
+      "platform": "X",
+      "category": "Editorial and Professional Activity",
+      "url": "https://x.com/shahrokhart"
+    },
+    {
+      "platform": "Instagram",
+      "category": "Illustration",
       "url": null
     },
     {
@@ -47,11 +57,7 @@
       "platform": "LinkedIn",
       "category": "Professional Profile",
       "url": null
-    },
-    {
-      "platform": "X",
-      "category": "Editorial and Professional Activity",
-      "url": null
     }
-  ]
+  ],
+  "portrait": "media/about/portrait.jpg"
 }

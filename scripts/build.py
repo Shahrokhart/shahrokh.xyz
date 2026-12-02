@@ -102,7 +102,7 @@ def footer(p):
     return f"""<footer class="foot"><div class="wrap">
 <div><b>Shahrokh Heidari</b><br><span data-site="location"></span><br><a data-site="email"></a></div>
 <ul>{lis}</ul>
-<div>© <span data-year></span> Shahrokh Heidari<br><span data-i18n="rights">All rights reserved.</span></div>
+<div><ul class="social" data-site="social"></ul><p style="margin:12px 0 0">© <span data-year></span> Shahrokh Heidari. All rights reserved.</p></div>
 </div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer">
 <div class="bar"><span class="label" id="lb-count"></span><button type="button" id="lb-close" data-i18n="close">Close</button></div>
@@ -196,7 +196,7 @@ def about():
     p = "../"
     body = head("About — Shahrokh Heidari", "Biography, CV, awards and publications.", p) + header(p, "about")
     body += """<main id="main" class="wrap">
-<div class="page-head"><h1 data-i18n="nav.about">About</h1><p data-site="intro"></p></div>
+<div class="about-head"><div class="page-head"><h1>About</h1><p data-site="intro"></p></div><figure class="portrait"><img data-site="portrait" alt="Portrait of Shahrokh Heidari" width="1400" height="1400"></figure></div>
 <section class="split band" style="padding-top:0">
 <p class="label" data-i18n="cv">Curriculum vitae</p>
 <ul class="facts">
@@ -205,6 +205,7 @@ def about():
 <li><span data-i18n="bio">Biography</span><span class="label" data-i18n="soon">This page will be filled as content is approved.</span></li>
 <li><span data-i18n="awards">Awards</span><span class="label" data-i18n="soon">This page will be filled as content is approved.</span></li>
 <li><span data-i18n="exh">Exhibition history</span><span class="label" data-i18n="soon">This page will be filled as content is approved.</span></li>
+<li><span>Elsewhere</span><ul class="social" data-site="social"></ul></li>
 </ul>
 </section>
 </main>
@@ -224,6 +225,7 @@ def contact():
 <div class="page-head"><h1 data-i18n="nav.contact">Contact</h1><p data-i18n="desc.contact">Commissions and collaborations.</p></div>
 <a class="mail" data-site="email"></a>
 <ul class="kinds">{lis}</ul>
+<ul class="social big" data-site="social"></ul>
 <p class="note" data-i18n="form.note">A contact form with attachments will be added once a form service is chosen. For now, please write directly.</p>
 </main>
 """
