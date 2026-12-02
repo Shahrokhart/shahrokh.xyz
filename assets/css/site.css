@@ -156,3 +156,4 @@ figcaption span{color:var(--mute);white-space:nowrap}
 .grp{font-size:clamp(26px,3vw,40px);border-top:1px solid var(--ink);padding-top:12px;margin-bottom:clamp(28px,4vw,56px)}
 .grp span{font-size:15px;color:var(--mute);font-weight:400;letter-spacing:0;vertical-align:middle}
 .grid{align-items:center}
+.grid figure.vid video{display:block;width:100%;height:auto;background:#000}

@@ -36,10 +36,10 @@ SECTIONS = [
         "Sketchbooks", "Digital Illustration", "Graphic Design Process",
         "Time-lapse Videos", "Work in Progress", "Print Preparation",
         "Exhibition Installation", "Interviews", "Workshops", "Studio Archives"]),
-    ("exhibitions", "Exhibitions", "Solo, group and international shows.", [
-        "Current Exhibitions", "Upcoming Exhibitions", "Solo Exhibitions",
-        "Group Exhibitions", "International Exhibitions", "Past Exhibitions",
-        "Digital Catalogues"]),
+    ("exhibitions", "Exhibitions & Awards", "Festivals, exhibitions, prizes and talks around the world.", [
+        "Festivals & Exhibitions", "Awards", "Talks & Workshops"]),
+    ("video", "Video", "Behind the scenes: from first sketch to finished drawing.", [
+        "Behind the Scenes", "Sketch to Final", "Time-lapse"]),
     ("shop", "Shop", "Prints and original works.", [
         "Art Prints", "Fine Art Prints", "Signed Prints", "Limited Editions",
         "Original Artworks", "Photography Prints", "Posters", "Framed Artworks",
@@ -48,7 +48,7 @@ SECTIONS = [
 EXTRA = [("about", "About"), ("contact", "Contact")]
 SECONDARY = [("archive", "Archive", "Every work in one searchable index."),
              ("journal", "Journal", "News, notes and articles."),
-             ("press", "Press", "Published works, interviews and coverage."),
+             ("press", "Press", "Cartoons as published in Courrier International, Moyen-Orient and other titles."),
              ("licensing", "Licensing", "Editorial and commercial image licensing.")]
 
 E = html.escape
