@@ -37,7 +37,7 @@ SECTIONS = [
         "Time-lapse Videos", "Work in Progress", "Print Preparation",
         "Exhibition Installation", "Interviews", "Workshops", "Studio Archives"]),
     ("exhibitions", "Exhibitions & Awards", "Festivals, exhibitions, prizes and talks around the world.", [
-        "Festivals & Exhibitions", "Awards", "Talks & Workshops"]),
+        "Festivals & Exhibitions", "Awards", "Festival Trips", "Talks & Workshops"]),
     ("video", "Video", "Behind the scenes: from first sketch to finished drawing.", [
         "Behind the Scenes", "Sketch to Final", "Time-lapse"]),
     ("shop", "Shop", "Prints and original works.", [
