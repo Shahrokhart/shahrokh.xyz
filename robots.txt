@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shahrokh.xyz/sitemap.xml

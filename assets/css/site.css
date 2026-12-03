@@ -230,3 +230,11 @@ figcaption span{color:var(--mute);white-space:nowrap}
 .pinfo .preq:hover{color:var(--accent)}
 @media(max-width:1000px){.prints{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.prints{gap:28px 12px}.pinfo h2{font-size:14px}.pinfo p,.pinfo .preq{font-size:12.5px}.print .frame{border-width:6px}}
+.lic li>span:first-child{font-weight:600}
+.lic-cta{margin:clamp(32px,4vw,56px) 0}
+.dl{border-top:1px solid var(--ink);margin-top:clamp(40px,5vw,80px);padding-top:16px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px}
+.dl ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dl a{text-decoration:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.dl a b{font-size:clamp(20px,2vw,26px);font-weight:500}.dl a span{color:var(--mute);font-size:14px}
+.dl a:hover b{color:var(--accent)}
+@media(max-width:700px){.dl{grid-template-columns:minmax(0,1fr)}}

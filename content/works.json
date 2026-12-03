@@ -7044,8 +7044,8 @@
       "id": "design-img-1555",
       "section": "design",
       "category": "Poster Design",
-      "title": "",
-      "year": null,
+      "title": "Satyrykon 2027 poster",
+      "year": 2027,
       "image": "media/design/img-1555.jpg",
       "thumb": "media/design/thumbs/img-1555.jpg",
       "width": 1260,
@@ -7055,14 +7055,15 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_1555.jpeg"
+      "source_file": "IMG_1555.jpeg",
+      "rank": 0
     },
     {
       "id": "design-img-1556",
       "section": "design",
       "category": "Poster Design",
-      "title": "",
-      "year": null,
+      "title": "Satyrykon 2027 poster",
+      "year": 2027,
       "image": "media/design/img-1556.jpg",
       "thumb": "media/design/thumbs/img-1556.jpg",
       "width": 1260,
@@ -7072,7 +7073,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_1556.jpeg"
+      "source_file": "IMG_1556.jpeg",
+      "rank": 1
     },
     {
       "id": "design-22bbb0de-c53d-463d-bc4d-dd921108742f",
@@ -8519,8 +8521,8 @@
     },
     {
       "id": "video-kglckxwoz-i",
-      "section": "video",
-      "category": "Process",
+      "section": "studio",
+      "category": "Process Videos",
       "title": "Studio Process, October 2024",
       "year": 2024,
       "youtube": "https://www.youtube.com/watch?v=KGLcKXWOZ-I",
@@ -8532,9 +8534,7 @@
       "verified": true,
       "approved": true,
       "source_file": "youtube:KGLcKXWOZ-I",
-      "also": [
-        "studio"
-      ]
+      "rank": 0
     },
     {
       "id": "video-u9d_pysraxy",
@@ -8550,7 +8550,8 @@
       "featured": false,
       "verified": true,
       "approved": true,
-      "source_file": "youtube:U9D_pYSraxY"
+      "source_file": "youtube:U9D_pYSraxY",
+      "archived": true
     },
     {
       "id": "video-civrrlywneu",
@@ -8566,12 +8567,13 @@
       "featured": false,
       "verified": true,
       "approved": true,
-      "source_file": "youtube:cIVrrLywNeU"
+      "source_file": "youtube:cIVrrLywNeU",
+      "archived": true
     },
     {
       "id": "video-5q7u2wbhemi",
-      "section": "video",
-      "category": "Animation",
+      "section": "studio",
+      "category": "Process Videos",
       "title": "The Hair of Iranian Girls Overthrows the Dictator",
       "year": null,
       "youtube": "https://www.youtube.com/watch?v=5Q7u2wBhemI",
@@ -8582,7 +8584,8 @@
       "featured": false,
       "verified": true,
       "approved": true,
-      "source_file": "youtube:5Q7u2wBhemI"
+      "source_file": "youtube:5Q7u2wBhemI",
+      "rank": 1
     },
     {
       "id": "video-gpeebgj61ho",
@@ -8598,7 +8601,8 @@
       "featured": false,
       "verified": true,
       "approved": true,
-      "source_file": "youtube:GPeeBGj61ho"
+      "source_file": "youtube:GPeeBGj61ho",
+      "archived": true
     },
     {
       "id": "video-asagyinjwne",
@@ -8615,9 +8619,7 @@
       "verified": true,
       "approved": true,
       "source_file": "youtube:ASagYinjWnE",
-      "also": [
-        "studio"
-      ]
+      "archived": true
     },
     {
       "id": "video-nxpfofjggli",
@@ -8634,9 +8636,7 @@
       "verified": true,
       "approved": true,
       "source_file": "youtube:NXPfOFjggLI",
-      "also": [
-        "studio"
-      ]
+      "archived": true
     },
     {
       "id": "video-ellpd0x_ugs",
@@ -8653,9 +8653,7 @@
       "verified": true,
       "approved": true,
       "source_file": "youtube:eLLpD0x_Ugs",
-      "also": [
-        "studio"
-      ]
+      "archived": true
     },
     {
       "id": "video-jv_5dlrmmx0",
@@ -8671,7 +8669,8 @@
       "featured": false,
       "verified": true,
       "approved": true,
-      "source_file": "youtube:Jv_5DlrmMx0"
+      "source_file": "youtube:Jv_5DlrmMx0",
+      "archived": true
     },
     {
       "id": "video-lir6jzavrz0",
@@ -8687,7 +8686,8 @@
       "featured": false,
       "verified": true,
       "approved": true,
-      "source_file": "youtube:LiR6JzaVrz0"
+      "source_file": "youtube:LiR6JzaVrz0",
+      "archived": true
     },
     {
       "id": "logos-bh-behfoum",
@@ -8954,7 +8954,7 @@
       "Talks & Workshops"
     ],
     "studio": [
-      "Process",
+      "Process Videos",
       "Sketches"
     ],
     "photography": [
@@ -8962,11 +8962,6 @@
       "Portraits",
       "Street Photography",
       "Visual Stories"
-    ],
-    "video": [
-      "Animation",
-      "Process",
-      "Films"
     ],
     "design": [
       "Poster Design",

@@ -33,24 +33,21 @@ SECTIONS = [
         "Documentary", "Photojournalism", "Street Photography", "Portraits",
         "Fine Art Photography", "Architecture", "Urban Life", "Visual Stories",
         "Photography Series"]),
-    ("studio", "Studio", "Behind the work: sketches, process, ink on paper.", [
+    ("studio", "Studio & Process", "Sketches and process films: how a drawing moves from first line to finished image.", [
         "Editorial Cartoon Process", "Traditional Drawing", "Ink on Paper",
         "Sketchbooks", "Digital Illustration", "Graphic Design Process",
         "Time-lapse Videos", "Work in Progress", "Print Preparation",
         "Exhibition Installation", "Interviews", "Workshops", "Studio Archives"]),
     ("exhibitions", "Exhibitions & Awards", "Festivals, exhibitions, prizes and talks around the world.", [
         "Festivals & Exhibitions", "Awards", "Festival Trips", "Talks & Workshops"]),
-    ("video", "Process & Animation", "Animations and process films: how a drawing moves from first line to finished image.", [
-        "Animation", "Process", "Films"]),
     ("shop", "Shop", "Prints and original works.", [
         "Art Prints", "Fine Art Prints", "Signed Prints", "Limited Editions",
         "Original Artworks", "Photography Prints", "Posters", "Framed Artworks",
         "Exhibition Editions"]),
 ]
-EXTRA = [("about", "About"), ("contact", "Contact")]
-SECONDARY = [("archive", "Archive", "Every work in one searchable index."),
-             ("journal", "Journal", "News, notes and articles."),
-             ("licensing", "Licensing", "Editorial and commercial image licensing.")]
+EXTRA = [("about", "About"), ("licensing", "Licensing"), ("contact", "Contact")]
+SECONDARY = [("archive", "Archive", "Every work in one searchable index.")]
+SITE = "https://shahrokh.xyz/"
 
 E = html.escape
 
@@ -63,8 +60,16 @@ def head(title, desc, p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
+<link rel="canonical" href="__CANON__">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shahrokh Heidari">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="__CANON__">
+<meta property="og:image" content="__OGIMG__">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__OGIMG__">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23fff' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -79,6 +84,7 @@ def header(p, current):
     items = [(s[0], s[1]) for s in SECTIONS] + EXTRA
     labels = dict(items + [(x[0], x[1]) for x in SECONDARY])
     descs = {s[0]: s[2] for s in SECTIONS}
+    descs.setdefault("licensing", "Editorial and commercial image licensing.")
     descs.update({"about": "Biography, CV, awards and publications.", "contact": "Commissions and collaborations."})
     over = "".join(
         f'<li><a href="{p}{slug}/"{" aria-current=page" if slug == current else ""}><b>{E(label)}</b>'
@@ -117,10 +123,29 @@ def footer(p):
 """
 
 
+PAGES = []
+
+
+def og_image(slug):
+    items = [w for w in json.load(open(ROOT / "content" / "works.json", encoding="utf-8"))["items"]
+             if w.get("image") and not w.get("archived") and w.get("approved", True)]
+    pool = [w for w in items if w["section"] == slug or slug in (w.get("also") or [])] or [w for w in items if w.get("featured")] or items
+    pool.sort(key=lambda w: (w.get("rank", 99), not w.get("featured")))
+    return SITE + pool[0]["image"] if pool else ""
+
+
 def write(path, body):
+    url = SITE + (path[:-len("index.html")] if path.endswith("index.html") else path)
+    slug = path.split("/")[0] if "/" in path else ""
+    body = body.replace("__CANON__", url).replace("__OGIMG__", og_image(slug))
+    if not path.startswith("404"):
+        PAGES.append(url)
     f = ROOT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(body, encoding="utf-8")
+
+
+LDJSON = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shahrokh Heidari","url":"https://shahrokh.xyz/","jobTitle":"Editorial cartoonist, illustrator and graphic designer","birthPlace":"Ahvaz, Iran","address":{"@type":"PostalAddress","addressLocality":"Reims","addressCountry":"FR"},"sameAs":["https://www.instagram.com/shahrokhheidariii/","https://www.behance.net/shahrokhheidari","https://x.com/shahrokhart","https://www.youtube.com/@shahrokhart"]}</script>"""
 
 
 def home():
@@ -154,7 +179,7 @@ def home():
 </main>
 """
     body += footer(p)
-    write("index.html", body)
+    write("index.html", body.replace("</head>", LDJSON + "\n</head>", 1))
 
 
 
@@ -242,8 +267,10 @@ def about():
 <li><span>Elsewhere</span><ul class="social" data-site="social"></ul></li>
 </ul>
 </section>
+__DOWNLOADS__
 </main>
 """
+    body = body.replace("__DOWNLOADS__", downloads_block())
     body += footer(p)
     write("about/index.html", body)
 
@@ -289,11 +316,57 @@ def notfound():
     write("404.html", body)
 
 
+def licensing():
+    p = "../"
+    req = "../contact/?inquiry=" + "Image%20Licensing"
+    body = head("Licensing — Shahrokh Heidari", "Licensing of cartoons, illustrations and photographs for editorial, commercial and educational use.", p) + header(p, "licensing")
+    body += f"""<main id="main" class="wrap">
+<div class="page-head"><h1>Licensing</h1><p>Use an existing cartoon, illustration or photograph in your publication, campaign, exhibition or classroom.</p></div>
+<ul class="facts lic">
+<li><span>Editorial</span><span>Newspapers, magazines, books, online media and broadcast. Existing works can be licensed for a single issue, an article or a series.</span></li>
+<li><span>Commercial</span><span>Advertising, campaigns, packaging and merchandise. Terms depend on territory, duration and print run.</span></li>
+<li><span>Exhibitions &amp; education</span><span>Festivals, galleries, NGOs, schools and universities. Reduced terms for non-profit and educational use.</span></li>
+<li><span>What you receive</span><span>High-resolution files prepared for print or screen, a written licence, and the credit line &ldquo;&copy; Shahrokh Heidari&rdquo;.</span></li>
+<li><span>New work</span><span>For a cartoon or illustration made for your story or brief, ask for a commission instead.</span></li>
+</ul>
+<p class="lic-cta"><a class="mail" href="{req}">Request a licence →</a></p>
+__DOWNLOADS__
+</main>
+"""
+    body = body.replace("__DOWNLOADS__", downloads_block())
+    body += footer(p)
+    write("licensing/index.html", body)
+
+
+def downloads_block():
+    files = [("downloads/shahrokh-heidari-press-kit.pdf", "Press kit", "Biography, awards, exhibitions and selected works"),
+             ("downloads/shahrokh-heidari-cartoon-portfolio.pdf", "Cartoon portfolio", "A selection of cartoons and illustrations")]
+    have = [(f, t, d) for f, t, d in files if (ROOT / f).exists()]
+    if not have:
+        return ""
+    lis = "".join(f'<li><a href="{SITE}{f}" download><b>{E(t)}</b> <span>{E(d)} · PDF</span></a></li>' for f, t, d in have)
+    return f'<section class="dl"><p class="label">Downloads</p><ul>{lis}</ul></section>'
+
+
+def redirect(path, to):
+    f = ROOT / path
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f'<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{SITE}{to.strip("/")}/"><title>Moved</title><a href="{to}">{to}</a>', encoding="utf-8")
+
+
+def sitemap():
+    urls = "".join(f"<url><loc>{u}</loc></url>" for u in dict.fromkeys(PAGES))
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     home()
     for s in SECTIONS:
         section(*s)
     for s in SECONDARY:
         secondary(*s)
-    about(); contact(); notfound()
-    print("built", len(SECTIONS) + len(SECONDARY) + 4, "pages")
+    about(); contact(); licensing(); notfound()
+    redirect("video/index.html", "/studio/"); redirect("journal/index.html", "/")
+    sitemap()
+    print("built", len(PAGES), "pages")

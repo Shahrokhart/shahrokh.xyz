@@ -78,7 +78,7 @@ function renderWorks(){
   const order = (catOrder[sec] || []).concat(cats.filter(c => !(catOrder[sec] || []).includes(c)));
   const spread = sec === "exhibitions";
   const orient = w => (w.width && w.height && w.width > w.height * 1.1) ? 1 : 0;
-  const groups = order.filter(c => !cat || c === cat).map(c => ({c, items: list.filter(w => w.category === c).sort((a,b) => spread ? (a.rank ?? 99) - (b.rank ?? 99) : orient(a) - orient(b))})).filter(g => g.items.length);
+  const groups = order.filter(c => !cat || c === cat).map(c => ({c, items: list.filter(w => w.category === c).sort((a,b) => ((a.rank ?? 99) - (b.rank ?? 99)) || (spread ? 0 : orient(a) - orient(b)))})).filter(g => g.items.length);
   const loose = list.filter(w => !w.category && !cat);
   if (loose.length) groups.push({c: "", items: loose});
   shown = groups.flatMap(g => g.items).filter(w => !w.video && !w.youtube);
