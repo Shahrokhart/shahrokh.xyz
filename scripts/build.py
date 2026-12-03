@@ -27,7 +27,7 @@ SECTIONS = [
         "Social Issues", "War and Peace", "Environment", "Migration",
         "Technology", "Economy", "Culture"]),
     ("press", "Press", "Cartoons as published in Courrier International, Moyen-Orient and other titles.", ["Courrier International", "Moyen-Orient", "Press"]),
-    ("covers", "Covers", "Music covers for my own songs, plus magazine and book covers.", [
+    ("covers", "Covers", "Music, magazine and book covers.", [
         "Book Covers", "Magazine Covers", "Festival Catalogues"]),
     ("photography", "Photography", "Documentary, street and portrait series.", [
         "Documentary", "Photojournalism", "Street Photography", "Portraits",
