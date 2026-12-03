@@ -141,8 +141,36 @@ Promise.all([
   fetch(root + "content/site.json").then(r => r.json()).catch(() => null),
   fetch(root + "content/works.json").then(r => r.json()).catch(() => ({items: []}))
 ]).then(([s, w]) => { site = s; works = (w && w.items) || []; catOrder = (w && w.category_order) || {}; catNotes = (w && w.category_notes) || {}; render(); });
+// visit statistics: count each artwork opened and each outbound click
+document.addEventListener("click", e => {
+  const gc = window.goatcounter; if (!gc || !gc.count) return;
+  const w = e.target.closest("#works [data-i]"); if (w && typeof shown !== "undefined" && shown[+w.dataset.i]) { const x = shown[+w.dataset.i]; gc.count({path: "view/" + x.section + "/" + x.id, title: titleOf(x), event: true}); }
+  const a = e.target.closest("a[href^='http']"); if (a && !a.href.startsWith(location.origin)) gc.count({path: "out/" + a.hostname, title: a.textContent.trim().slice(0, 60), event: true});
+});
 }
+// language: English by default, French for French browsers or on request
+(() => {
+  let lang = "en";
+  try { lang = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en"); } catch (e) {}
+  const btn = document.querySelector(".lang");
+  if (btn) { btn.textContent = lang === "fr" ? "EN" : "FR"; btn.addEventListener("click", () => { try { localStorage.setItem("lang", lang === "fr" ? "en" : "fr"); } catch (e) {} location.reload(); }); }
+  if (lang !== "fr" || !window.FR) return;
+  document.documentElement.lang = "fr";
+  const FR = window.FR;
+  const tr = node => {
+    const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) {
+      if (n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
+      const k = n.nodeValue.replace(/\s+/g, " ").trim();
+      if (k && FR[k]) n.nodeValue = n.nodeValue.replace(n.nodeValue.trim(), FR[k]);
+    }
+    (node.querySelectorAll ? node.querySelectorAll("[aria-label],[placeholder],[title]") : []).forEach(el => ["aria-label","placeholder","title"].forEach(a => { const v = el.getAttribute(a); if (v && FR[v.trim()]) el.setAttribute(a, FR[v.trim()]); }));
+  };
+  const t0 = document.title.trim(); if (FR[t0]) document.title = FR[t0];
+  tr(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(x => { if (x.nodeType === 1) tr(x); else if (x.nodeType === 3 && x.parentNode) tr(x.parentNode); }))).observe(document.body, {childList: true, subtree: true});
+})();
 // contact form: thank-you note after sending
 (() => { const s = document.getElementById("sent"); if (s && /[?&]sent=1/.test(location.search)) { s.hidden = false; s.scrollIntoView({block: "center"}); } })();
 // contact form: prefill from a shop link
-(() => { const f = document.getElementById("cform"); if (!f) return; const q = new URLSearchParams(location.search); const inq = q.get("inquiry"), work = q.get("work"); if (inq) { const sel = f.querySelector("select[name=inquiry]"); [...sel.options].forEach(o => { if (o.text === inq) sel.value = o.value || o.text; }); } if (work) { const t = f.querySelector("textarea[name=message]"); if (!t.value) t.value = `I would like a print of "${work}". Size and framing I have in mind: `; } })();
+(() => { const f = document.getElementById("cform"); if (!f) return; const q = new URLSearchParams(location.search); const inq = q.get("inquiry"), work = q.get("work"); if (inq) { const sel = f.querySelector("select[name=inquiry]"); sel.value = inq; } if (work) { const t = f.querySelector("textarea[name=message]"); if (!t.value) t.value = document.documentElement.lang === "fr" ? `Je souhaiterais un tirage de « ${work} ». Format et encadrement envisagés : ` : `I would like a print of "${work}". Size and framing I have in mind: `; } })();

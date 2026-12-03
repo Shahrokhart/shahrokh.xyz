@@ -94,7 +94,7 @@ def header(p, current):
     sub = f'<em>{E(labels[current])}</em>' if current in labels else ""
     return f"""<header class="top"><div class="bar">
 <a class="logo" href="{p}">Shahrokh Heidari{sub}</a>
-<button class="burger" type="button" aria-expanded="false" aria-controls="overlay">Menu</button>
+<div class="tools"><button class="lang" type="button" aria-label="Français / English">FR</button><button class="burger" type="button" aria-expanded="false" aria-controls="overlay">Menu</button></div>
 </div></header>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu">
 <div class="bar"><a class="logo" href="{p}">Shahrokh Heidari</a><button class="close" type="button">Close</button></div>
@@ -118,7 +118,9 @@ def footer(p):
 <div class="stage"><img id="lb-img" alt=""></div>
 <div class="cap"><button type="button" id="lb-prev" data-i18n="prev">Previous</button><div class="lbt"><strong id="lb-title"></strong><span id="lb-meta"></span><p id="lb-desc"></p></div><button type="button" id="lb-next" data-i18n="next">Next</button></div>
 </div>
+<script src="{p}assets/js/fr.js" defer></script>
 <script src="{p}assets/js/site.js" defer></script>
+<script data-goatcounter="https://shahrokh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
 """
 
@@ -280,7 +282,7 @@ def contact():
     kinds = ["Graphic Design Commission", "Illustration Commission", "Editorial Commission",
              "Art Direction", "Photography", "Artwork Purchase", "Exhibition Invitation",
              "Gallery Collaboration", "Image Licensing", "Press Interview", "Workshop", "General Inquiry"]
-    opts = "".join(f"<option>{E(k)}</option>" for k in kinds)
+    opts = "".join(f'<option value="{E(k)}">{E(k)}</option>' for k in kinds)
     action = json.load(open(ROOT / "content" / "site.json", encoding="utf-8")).get("form_action", "")
     body = head("Contact — Shahrokh Heidari", "Commissions and collaborations.", p) + header(p, "contact")
     body += f"""<main id="main" class="wrap">
@@ -344,7 +346,7 @@ def downloads_block():
     have = [(f, t, d) for f, t, d in files if (ROOT / f).exists()]
     if not have:
         return ""
-    lis = "".join(f'<li><a href="{SITE}{f}" download><b>{E(t)}</b> <span>{E(d)} · PDF</span></a></li>' for f, t, d in have)
+    lis = "".join(f'<li><a href="{SITE}{f}" download data-goatcounter-click="download/{f.split("/")[-1]}"><b>{E(t)}</b> <span>{E(d)} · PDF</span></a></li>' for f, t, d in have)
     return f'<section class="dl"><p class="label">Downloads</p><ul>{lis}</ul></section>'
 
 
