@@ -135,3 +135,5 @@ Promise.all([
   fetch(root + "content/works.json").then(r => r.json()).catch(() => ({items: []}))
 ]).then(([s, w]) => { site = s; works = (w && w.items) || []; catOrder = (w && w.category_order) || {}; catNotes = (w && w.category_notes) || {}; render(); });
 }
+// contact form: thank-you note after sending
+(() => { const s = document.getElementById("sent"); if (s && /[?&]sent=1/.test(location.search)) { s.hidden = false; s.scrollIntoView({block: "center"}); } })();

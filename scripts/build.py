@@ -94,7 +94,7 @@ def header(p, current):
 <div class="bar"><a class="logo" href="{p}">Shahrokh Heidari</a><button class="close" type="button">Close</button></div>
 <ol>{over}</ol>
 <ul class="minor">{minor}</ul>
-<p class="ov-mail"><a data-site="email"></a></p>
+<p class="ov-mail"><a href="{p}contact/">Get in touch →</a></p>
 </div>
 """
 
@@ -103,7 +103,7 @@ def footer(p):
     links = [(s[0], s[1]) for s in SECTIONS] + EXTRA + [(s[0], s[1]) for s in SECONDARY]
     lis = "".join(f'<li><a href="{p}{slug}/" data-i18n="nav.{slug}">{E(label)}</a></li>' for slug, label in links)
     return f"""<footer class="foot"><div class="wrap">
-<div><b>Shahrokh Heidari</b><br><span data-site="location"></span><br><a data-site="email"></a></div>
+<div><b>Shahrokh Heidari</b><br><span data-site="location"></span><br><a href="{p}contact/">Contact</a></div>
 <ul>{lis}</ul>
 <div><ul class="social" data-site="social"></ul><p style="margin:12px 0 0">© <span data-year></span> Shahrokh Heidari. All rights reserved.</p></div>
 </div></footer>
@@ -149,7 +149,7 @@ def home():
 </section>
 <section class="band split wrap">
 <p class="label">Commissions &amp; collaborations</p>
-<div><a class="mail" data-site="email"></a></div>
+<div><a class="mail" href="contact/">Start a conversation →</a></div>
 </section>
 </main>
 """
@@ -253,14 +253,28 @@ def contact():
     kinds = ["Graphic Design Commission", "Illustration Commission", "Editorial Commission",
              "Art Direction", "Photography", "Artwork Purchase", "Exhibition Invitation",
              "Gallery Collaboration", "Image Licensing", "Press Interview", "Workshop", "General Inquiry"]
-    lis = "".join(f"<li>{E(k)}</li>" for k in kinds)
+    opts = "".join(f"<option>{E(k)}</option>" for k in kinds)
+    action = json.load(open(ROOT / "content" / "site.json", encoding="utf-8")).get("form_action", "")
     body = head("Contact — Shahrokh Heidari", "Commissions and collaborations.", p) + header(p, "contact")
     body += f"""<main id="main" class="wrap">
 <div class="page-head"><h1 data-i18n="nav.contact">Contact</h1><p data-i18n="desc.contact">Commissions and collaborations.</p></div>
-<a class="mail" data-site="email"></a>
-<ul class="kinds">{lis}</ul>
-<ul class="social big" data-site="social"></ul>
-<p class="note" data-i18n="form.note">A contact form with attachments will be added once a form service is chosen. For now, please write directly.</p>
+<div class="contact-grid">
+<form class="cform" id="cform" action="{E(action)}" method="POST">
+<input type="hidden" name="_subject" value="New message from shahrokh.xyz">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://shahrokh.xyz/contact/?sent=1">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="sent" id="sent" hidden>Thank you — your message has been sent. I will reply as soon as I can.</p>
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Organisation <span>(optional)</span><input name="organisation" autocomplete="organization"></label>
+<label>Subject<select name="inquiry" required><option value="">Choose…</option>{opts}</select></label>
+<label>Message<textarea name="message" rows="7" required></textarea></label>
+<button type="submit">Send message</button>
+<p class="fine">Your details are used only to reply to you.</p>
+</form>
+<aside><p class="label">Elsewhere</p><ul class="social big" data-site="social"></ul></aside>
+</div>
 </main>
 """
     body += footer(p)

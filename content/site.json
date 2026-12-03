@@ -1,70 +1,72 @@
 {
-  "_note": "Site settings. Edit these values; empty or null fields are hidden on the site.",
-  "name": "Shahrokh Heidari",
-  "location": "Reims, France",
-  "email": "shahrokhpix@hotmail.com",
-  "_email_note": "Taken from the CV. Replace with the professional address once it exists (sitemap: contact.direct_email.address).",
-  "intro": "Graphic designer and illustrator. Visual identities, posters, books and print — and drawings that think.",
-  "published_in": [
-    "Le Monde",
-    "Courrier International",
-    "Charlie Hebdo",
-    "Moyen-Orient",
-    "Siné Mensuel",
-    "TV5 Monde"
-  ],
-  "_published_in_note": "From the CV. Verify each and add links in content/publications later.",
-  "social": [
-    {
-      "platform": "Instagram",
-      "category": "Editorial Cartoons",
-      "url": "https://www.instagram.com/shahrokhheidariii/"
-    },
-    {
-      "platform": "Instagram",
-      "category": "Photography",
-      "url": "https://www.instagram.com/shahrokhheidarii/"
-    },
-    {
-      "platform": "Instagram",
-      "category": "Graphic Design",
-      "url": "https://www.instagram.com/shahrokhpix/"
-    },
-    {
-      "platform": "Behance",
-      "category": "Graphic Design",
-      "url": "https://www.behance.net/shahrokhheidari"
-    },
-    {
-      "platform": "X",
-      "category": "Editorial and Professional Activity",
-      "url": "https://x.com/shahrokhart"
-    },
-    {
-      "platform": "YouTube",
-      "category": "Process and Animation",
-      "url": "https://www.youtube.com/@shahrokhart"
-    },
-    {
-      "platform": "Instagram",
-      "category": "Illustration",
-      "url": null
-    },
-    {
-      "platform": "YouTube",
-      "category": "Creative Process",
-      "url": null
-    },
-    {
-      "platform": "TikTok",
-      "category": "Process Videos",
-      "url": null
-    },
-    {
-      "platform": "LinkedIn",
-      "category": "Professional Profile",
-      "url": null
-    }
-  ],
-  "portrait": "media/about/portrait.jpg"
+ "_note": "Site settings. Edit these values; empty or null fields are hidden on the site.",
+ "name": "Shahrokh Heidari",
+ "location": "Reims, France",
+ "email": "",
+ "_email_note": "Taken from the CV. Replace with the professional address once it exists (sitemap: contact.direct_email.address).",
+ "intro": "Graphic designer and illustrator. Visual identities, posters, books and print — and drawings that think.",
+ "published_in": [
+  "Le Monde",
+  "Courrier International",
+  "Charlie Hebdo",
+  "Moyen-Orient",
+  "Siné Mensuel",
+  "TV5 Monde"
+ ],
+ "_published_in_note": "From the CV. Verify each and add links in content/publications later.",
+ "social": [
+  {
+   "platform": "Instagram",
+   "category": "Editorial Cartoons",
+   "url": "https://www.instagram.com/shahrokhheidariii/"
+  },
+  {
+   "platform": "Instagram",
+   "category": "Photography",
+   "url": "https://www.instagram.com/shahrokhheidarii/"
+  },
+  {
+   "platform": "Instagram",
+   "category": "Graphic Design",
+   "url": "https://www.instagram.com/shahrokhpix/"
+  },
+  {
+   "platform": "Behance",
+   "category": "Graphic Design",
+   "url": "https://www.behance.net/shahrokhheidari"
+  },
+  {
+   "platform": "X",
+   "category": "Editorial and Professional Activity",
+   "url": "https://x.com/shahrokhart"
+  },
+  {
+   "platform": "YouTube",
+   "category": "Process and Animation",
+   "url": "https://www.youtube.com/@shahrokhart"
+  },
+  {
+   "platform": "Instagram",
+   "category": "Illustration",
+   "url": null
+  },
+  {
+   "platform": "YouTube",
+   "category": "Creative Process",
+   "url": null
+  },
+  {
+   "platform": "TikTok",
+   "category": "Process Videos",
+   "url": null
+  },
+  {
+   "platform": "LinkedIn",
+   "category": "Professional Profile",
+   "url": null
+  }
+ ],
+ "portrait": "media/about/portrait.jpg",
+ "form_action": "https://formsubmit.co/shahrokhpix@hotmail.com",
+ "_form_note": "FormSubmit endpoint. After the first message, FormSubmit emails an activation link and a random alias; replace the address here with that alias so the email is not in the page source."
 }
