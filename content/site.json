@@ -73,5 +73,6 @@
  ],
  "portrait": "media/about/portrait.jpg",
  "form_action": "https://formsubmit.co/shahrokhpix@hotmail.com",
- "_form_note": "FormSubmit endpoint. After the first message, FormSubmit emails an activation link and a random alias; replace the address here with that alias so the email is not in the page source."
+ "_form_note": "Contact form sends through Web3Forms (public access key, safe in page code). form_action is the old FormSubmit fallback, unused while web3forms_key is set.",
+ "web3forms_key": "1120a5f6-5b79-44aa-a48a-3ef3fe30b5f9"
 }
