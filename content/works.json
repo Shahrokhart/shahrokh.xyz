@@ -8538,6 +8538,22 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_2063.jpeg"
+    },
+    {
+      "id": "video-studio-process-playlist",
+      "section": "video",
+      "category": "Process",
+      "title": "Studio Process",
+      "year": null,
+      "youtube": "https://www.youtube.com/playlist?list=PLS_Qfxw-v-GM",
+      "width": 1600,
+      "height": 900,
+      "alt": "Studio process videos by Shahrokh Heidari",
+      "description": "A playlist of process films from the studio.",
+      "featured": false,
+      "verified": true,
+      "approved": true,
+      "source_file": "youtube-playlist"
     }
   ],
   "category_order": {
