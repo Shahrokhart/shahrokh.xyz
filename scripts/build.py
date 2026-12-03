@@ -190,7 +190,7 @@ def section(slug, label, desc, cats):
     catlist = "".join(f"<li>{E(c)}</li>" for c in cats)
     shop_note = ""
     if slug == "shop":
-        shop_note = '<p class="note" data-i18n="shop.note">The shop is being prepared. Prints, editions and originals will be listed here once printing and payment are set up. Until then, write for any work you would like to acquire.</p>'
+        shop_note = '<p class="note" data-i18n="shop.note">Archival giclée prints of selected illustrations, printed in France. Online checkout is on its way; until then, request a print and I will reply with sizes, framing and prices.</p>'
     body = head(f"{label} — Shahrokh Heidari", desc, p) + header(p, slug)
     body += f"""<main id="main" class="wrap">
 <div class="page-head"><h1 data-i18n="nav.{slug}">{E(label)}</h1><p data-i18n="desc.{slug}">{E(desc)}</p>{shop_note}</div>

@@ -87,6 +87,13 @@ function renderWorks(){
     const ytList = u => { const m = String(u || "").match(/[?&]list=([\w-]+)/); return m ? m[1] : null; };
     const ytSrc = u => ytId(u) ? `https://www.youtube-nocookie.com/embed/${ytId(u)}` : (ytList(u) ? `https://www.youtube-nocookie.com/embed/videoseries?list=${ytList(u)}` : null);
     const fig = w => { if (w.youtube && ytSrc(w.youtube)) return `<figure class="wide vid yt"><div class="yt-frame"><iframe src="${ytSrc(w.youtube)}" title="${esc(pick(w.title) || "Video")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${pick(w.title) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; if (w.video) return `<figure class="${orient(w) ? "wide" : "tall"} vid"><video src="${esc(root + w.video)}" ${w.thumb ? `poster="${esc(root + w.thumb)}"` : ""} controls playsinline preload="metadata"></video>${pick(w.title) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; const k = i++; return `<figure class="${orient(w) ? "wide" : "tall"}"><button type="button" data-i="${k}" aria-label="${esc(titleOf(w))}"><img src="${esc(root + (w.thumb || w.image))}" ${w.width ? `width="${+w.width}" height="${+w.height}"` : ""} alt="${esc(pick(w.alt) || pick(w.title))}" loading="lazy" decoding="async"></button>${(pick(w.title) || w.year) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; };
+  if (sec === "shop") {
+    if (bar) bar.hidden = true;
+    const items = list.filter(w => w.image).sort((a,b) => (a.shop_rank ?? 99) - (b.shop_rank ?? 99));
+    shown = items;
+    box.innerHTML = `<div class="prints">${items.map((w,k) => `<article class="print"><button type="button" class="wall" data-i="${k}" aria-label="${esc(titleOf(w))}"><span class="frame${orient(w) ? " land" : ""}"><img src="${esc(root + (w.thumb || w.image))}" alt="${esc(pick(w.alt) || titleOf(w))}" loading="lazy" decoding="async"></span></button><div class="pinfo"><h2>${esc(titleOf(w))}</h2><p>Archival giclée print</p><a class="preq" href="${root}contact/?inquiry=${encodeURIComponent("Artwork Purchase")}&work=${encodeURIComponent(titleOf(w))}">Request this print →</a></div></article>`).join("")}</div>`;
+    return;
+  }
   box.innerHTML = mode === "grid"
     ? groups.map(g => `<section class="group">${g.c && groups.length > 1 ? `<h2 class="grp">${esc(g.c)} <span>${g.items.length}</span></h2>` : ""}${(catNotes[sec] || {})[g.c] ? `<p class="grp-note">${esc(catNotes[sec][g.c])}</p>` : ""}<div class="grid${spread ? " spread n" + Math.min(g.items.length, 4) + (g.items.length > 3 ? " r" + ((g.items.length - 3) % 3) : "") + ((g.items.length - 1) % 2 ? " m1" : "") : ""}">${g.items.map(fig).join("")}</div></section>`).join("")
     : `<ol class="list">${shown.map((w,k) => `<li><a href="#" data-i="${k}">${esc(titleOf(w))}</a><span>${esc(w.category || "")}</span><span>${esc(w.year ?? "")}</span></li>`).join("")}</ol>`;
@@ -137,3 +144,5 @@ Promise.all([
 }
 // contact form: thank-you note after sending
 (() => { const s = document.getElementById("sent"); if (s && /[?&]sent=1/.test(location.search)) { s.hidden = false; s.scrollIntoView({block: "center"}); } })();
+// contact form: prefill from a shop link
+(() => { const f = document.getElementById("cform"); if (!f) return; const q = new URLSearchParams(location.search); const inq = q.get("inquiry"), work = q.get("work"); if (inq) { const sel = f.querySelector("select[name=inquiry]"); [...sel.options].forEach(o => { if (o.text === inq) sel.value = o.value || o.text; }); } if (work) { const t = f.querySelector("textarea[name=message]"); if (!t.value) t.value = `I would like a print of "${work}". Size and framing I have in mind: `; } })();
