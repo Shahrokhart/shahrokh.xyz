@@ -147,7 +147,7 @@ def write(path, body):
     f.write_text(body, encoding="utf-8")
 
 
-LDJSON = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shahrokh Heidari","url":"https://shahrokh.xyz/","jobTitle":"Editorial cartoonist, illustrator and graphic designer","birthPlace":"Ahvaz, Iran","address":{"@type":"PostalAddress","addressLocality":"Reims","addressCountry":"FR"},"sameAs":["https://www.instagram.com/shahrokhheidariii/","https://www.behance.net/shahrokhheidari","https://x.com/shahrokhart","https://www.youtube.com/@shahrokhart"]}</script>"""
+LDJSON = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shahrokh Heidari","url":"https://shahrokh.xyz/","jobTitle":"Editorial cartoonist, illustrator and graphic designer","birthPlace":"Ahvaz, Iran","address":{"@type":"PostalAddress","addressLocality":"Reims","addressCountry":"FR"},"sameAs":["https://www.cartoonmovement.com/cartoonist/452","https://www.instagram.com/shahrokhheidariii/","https://www.behance.net/shahrokhheidari","https://x.com/shahrokhart","https://www.youtube.com/@shahrokhart"]}</script>"""
 
 
 def home():
@@ -186,9 +186,9 @@ def home():
 
 
 MORE = {
-    "editorial-cartoons": [("Instagram", "Editorial Cartoons"), ("X", "Editorial and Professional Activity")],
+    "editorial-cartoons": [("Cartoon Movement", "Editorial Cartoons"), ("Instagram", "Editorial Cartoons"), ("X", "Editorial and Professional Activity")],
     "illustration": [("Instagram", "Editorial Cartoons")],
-    "press": [("X", "Editorial and Professional Activity"), ("Instagram", "Editorial Cartoons")],
+    "press": [("Cartoon Movement", "Editorial Cartoons"), ("X", "Editorial and Professional Activity"), ("Instagram", "Editorial Cartoons")],
     "design": [("Behance", "Graphic Design"), ("Instagram", "Graphic Design")],
     "logos": [("Behance", "Graphic Design"), ("Instagram", "Graphic Design")],
     "covers": [("Behance", "Graphic Design"), ("Instagram", "Graphic Design")],
