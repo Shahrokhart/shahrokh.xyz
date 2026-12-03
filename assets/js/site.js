@@ -53,7 +53,7 @@ function fillSite(){
 }
 
 const titleOf = w => pick(w.title) || "Untitled";
-const live = () => works.filter(w => w.approved !== false && (w.image || w.video));
+const live = () => works.filter(w => w.approved !== false && (w.image || w.video || w.youtube));
 
 function renderCounts(){
   document.querySelectorAll("[data-count]").forEach(el => {
@@ -80,9 +80,10 @@ function renderWorks(){
   const groups = order.filter(c => !cat || c === cat).map(c => ({c, items: list.filter(w => w.category === c).sort((a,b) => orient(a) - orient(b))})).filter(g => g.items.length);
   const loose = list.filter(w => !w.category && !cat);
   if (loose.length) groups.push({c: "", items: loose});
-  shown = groups.flatMap(g => g.items).filter(w => !w.video);
+  shown = groups.flatMap(g => g.items).filter(w => !w.video && !w.youtube);
   let i = 0;
-  const fig = w => { if (w.video) return `<figure class="${orient(w) ? "wide" : "tall"} vid"><video src="${esc(root + w.video)}" ${w.thumb ? `poster="${esc(root + w.thumb)}"` : ""} controls playsinline preload="metadata"></video>${pick(w.title) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; const k = i++; return `<figure class="${orient(w) ? "wide" : "tall"}"><button type="button" data-i="${k}" aria-label="${esc(titleOf(w))}"><img src="${esc(root + (w.thumb || w.image))}" ${w.width ? `width="${+w.width}" height="${+w.height}"` : ""} alt="${esc(pick(w.alt) || pick(w.title))}" loading="lazy" decoding="async"></button>${(pick(w.title) || w.year) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; };
+  const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
+    const fig = w => { if (w.youtube && ytId(w.youtube)) return `<figure class="wide vid yt"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(w.youtube)}" title="${esc(pick(w.title) || "Video")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${pick(w.title) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; if (w.video) return `<figure class="${orient(w) ? "wide" : "tall"} vid"><video src="${esc(root + w.video)}" ${w.thumb ? `poster="${esc(root + w.thumb)}"` : ""} controls playsinline preload="metadata"></video>${pick(w.title) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; const k = i++; return `<figure class="${orient(w) ? "wide" : "tall"}"><button type="button" data-i="${k}" aria-label="${esc(titleOf(w))}"><img src="${esc(root + (w.thumb || w.image))}" ${w.width ? `width="${+w.width}" height="${+w.height}"` : ""} alt="${esc(pick(w.alt) || pick(w.title))}" loading="lazy" decoding="async"></button>${(pick(w.title) || w.year) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; };
   box.innerHTML = mode === "grid"
     ? groups.map(g => `<section class="group">${g.c && groups.length > 1 ? `<h2 class="grp">${esc(g.c)} <span>${g.items.length}</span></h2>` : ""}<div class="grid">${g.items.map(fig).join("")}</div></section>`).join("")
     : `<ol class="list">${shown.map((w,k) => `<li><a href="#" data-i="${k}">${esc(titleOf(w))}</a><span>${esc(w.category || "")}</span><span>${esc(w.year ?? "")}</span></li>`).join("")}</ol>`;
