@@ -60,6 +60,7 @@ def head(title, desc, p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
+<meta name="google-site-verification" content="fIbi6MMvHNPEvkMKHPbi0ASAXHpUxyf00S2NAVOmeLc">
 <link rel="canonical" href="__CANON__">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shahrokh Heidari">
