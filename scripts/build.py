@@ -41,7 +41,7 @@ SECTIONS = [
     ("exhibitions", "Exhibitions & Awards", "Festivals, exhibitions, prizes and talks around the world.", [
         "Festivals & Exhibitions", "Awards", "Festival Trips", "Talks & Workshops"]),
     ("video", "Process & Animation", "Animations and process films: how a drawing moves from first line to finished image.", [
-        "Animation", "Process", "Sketch to Final", "Behind the Scenes"]),
+        "Animation", "Process", "Films"]),
     ("shop", "Shop", "Prints and original works.", [
         "Art Prints", "Fine Art Prints", "Signed Prints", "Limited Editions",
         "Original Artworks", "Photography Prints", "Posters", "Framed Artworks",
