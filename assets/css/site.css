@@ -241,3 +241,4 @@ figcaption span{color:var(--mute);white-space:nowrap}
 .bar .tools{display:flex;align-items:flex-start;gap:18px}
 .lang{background:none;border:1px solid currentColor;cursor:pointer;font-weight:600;font-size:12px;letter-spacing:.06em;padding:4px 8px;margin-top:-6px;min-height:28px}
 .lang:hover{background:var(--ink);color:var(--paper)}
+.social a{display:inline-block;padding:4px 0;line-height:1.35}
