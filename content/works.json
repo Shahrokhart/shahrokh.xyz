@@ -1903,13 +1903,13 @@
       "_category_note": "Assigned by Claude from the image; please check."
     },
     {
-      "id": "editorial-cartoons-img-4799",
-      "section": "editorial-cartoons",
+      "id": "illustration-img-4799",
+      "section": "illustration",
       "category": "Human Rights",
       "title": "",
       "year": null,
-      "image": "media/editorial-cartoons/img-4799.jpg",
-      "thumb": "media/editorial-cartoons/thumbs/img-4799.jpg",
+      "image": "media/illustration/img-4799.jpg",
+      "thumb": "media/illustration/thumbs/img-4799.jpg",
       "width": 1600,
       "height": 1130,
       "alt": "Editorial cartoon by Shahrokh Heidari",
@@ -1936,7 +1936,8 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_4817.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-9207",
@@ -2029,7 +2030,8 @@
       "verified": false,
       "approved": true,
       "source_file": "Stoned.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-untitled-artwork-2",
@@ -2119,7 +2121,8 @@
       "verified": false,
       "approved": true,
       "source_file": "i_can_see_again_copy.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img20221014-23141951",
@@ -2155,7 +2158,8 @@
       "verified": false,
       "approved": true,
       "source_file": "khamenei_toys.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-menbar-khon",
@@ -2173,7 +2177,8 @@
       "verified": false,
       "approved": true,
       "source_file": "menbar_khon.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-molla-and-scarf",
@@ -2227,7 +2232,8 @@
       "verified": false,
       "approved": true,
       "source_file": "poision.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-tazakor-lesani",
@@ -2245,7 +2251,8 @@
       "verified": false,
       "approved": true,
       "source_file": "tazakor_lesani_.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-test-send",
@@ -2284,13 +2291,13 @@
       "_category_note": "Assigned by Claude from the image; please check."
     },
     {
-      "id": "editorial-cartoons-77bb97db-b9c4-4b9b-8892-767c5c719418",
-      "section": "editorial-cartoons",
+      "id": "illustration-77bb97db-b9c4-4b9b-8892-767c5c719418",
+      "section": "illustration",
       "category": "Freedom of Expression",
       "title": "",
       "year": null,
-      "image": "media/editorial-cartoons/77bb97db-b9c4-4b9b-8892-767c5c719418.jpg",
-      "thumb": "media/editorial-cartoons/thumbs/77bb97db-b9c4-4b9b-8892-767c5c719418.jpg",
+      "image": "media/illustration/77bb97db-b9c4-4b9b-8892-767c5c719418.jpg",
+      "thumb": "media/illustration/thumbs/77bb97db-b9c4-4b9b-8892-767c5c719418.jpg",
       "width": 1600,
       "height": 817,
       "alt": "Editorial cartoon by Shahrokh Heidari",
@@ -2317,7 +2324,8 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_1401.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-world-press-freedom-day-in-iran",
@@ -2353,7 +2361,8 @@
       "verified": false,
       "approved": true,
       "source_file": "journalist_hat__copy.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-mohammad-bin-salman-vs-twitter-copy",
@@ -5092,7 +5101,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_2494.jpeg"
+      "source_file": "IMG_2494.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-2499",
@@ -5109,7 +5119,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_2499.jpeg"
+      "source_file": "IMG_2499.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-2925",
@@ -5126,16 +5137,17 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_2925.jpeg"
+      "source_file": "IMG_2925.jpeg",
+      "archived": true
     },
     {
-      "id": "editorial-cartoons-img-5669",
-      "section": "editorial-cartoons",
+      "id": "illustration-img-5669",
+      "section": "illustration",
       "category": "Human Rights",
       "title": "",
       "year": null,
-      "image": "media/editorial-cartoons/img-5669.jpg",
-      "thumb": "media/editorial-cartoons/thumbs/img-5669.jpg",
+      "image": "media/illustration/img-5669.jpg",
+      "thumb": "media/illustration/thumbs/img-5669.jpg",
       "width": 1600,
       "height": 1130,
       "alt": "Editorial cartoon by Shahrokh Heidari",
@@ -5177,7 +5189,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_6318.jpeg"
+      "source_file": "IMG_6318.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-6425",
@@ -5194,7 +5207,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_6425.jpeg"
+      "source_file": "IMG_6425.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-6507",
@@ -5211,7 +5225,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_6507.jpeg"
+      "source_file": "IMG_6507.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-7416",
@@ -5228,7 +5243,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_7416.jpeg"
+      "source_file": "IMG_7416.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-8066",
@@ -5245,7 +5261,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_8066.jpeg"
+      "source_file": "IMG_8066.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-8300",
@@ -5262,7 +5279,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_8300.jpeg"
+      "source_file": "IMG_8300.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-8386",
