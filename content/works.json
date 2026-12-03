@@ -4354,7 +4354,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_5622.jpeg"
+      "source_file": "IMG_5622.jpeg",
+      "archived": true
     },
     {
       "id": "design-img-5623",
@@ -4388,7 +4389,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_5624.jpeg"
+      "source_file": "IMG_5624.jpeg",
+      "archived": true
     },
     {
       "id": "illustration-img-5626",
@@ -4422,7 +4424,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_5627.jpeg"
+      "source_file": "IMG_5627.jpeg",
+      "archived": true
     },
     {
       "id": "design-img-5628",
@@ -4456,7 +4459,8 @@
       "featured": true,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_5629.jpeg"
+      "source_file": "IMG_5629.jpeg",
+      "archived": true
     },
     {
       "id": "design-img-5631",
@@ -4524,7 +4528,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_5638.jpeg"
+      "source_file": "IMG_5638.jpeg",
+      "archived": true
     },
     {
       "id": "design-img-5639",
@@ -4541,7 +4546,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_5639.jpeg"
+      "source_file": "IMG_5639.jpeg",
+      "archived": true
     },
     {
       "id": "design-img-5641",
@@ -4609,7 +4615,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_5644.jpeg"
+      "source_file": "IMG_5644.jpeg",
+      "archived": true
     },
     {
       "id": "design-img-5645",
@@ -4648,14 +4655,14 @@
     {
       "id": "design-img-5653",
       "section": "design",
-      "category": "Poster Design",
-      "title": "",
+      "category": "Character Design",
+      "title": "Character design for a multimedia project",
       "year": null,
       "image": "media/design/img-5653.jpg",
       "thumb": "media/design/thumbs/img-5653.jpg",
       "width": 1600,
       "height": 1200,
-      "alt": "Graphic design by Shahrokh Heidari",
+      "alt": "Character design: a cartoon moose for a multimedia project",
       "description": "",
       "featured": false,
       "verified": false,
@@ -4699,14 +4706,14 @@
     {
       "id": "design-img-5658",
       "section": "design",
-      "category": "Poster Design",
-      "title": "",
+      "category": "Typography",
+      "title": "Persian typography",
       "year": null,
       "image": "media/design/img-5658.jpg",
       "thumb": "media/design/thumbs/img-5658.jpg",
       "width": 1600,
       "height": 1144,
-      "alt": "Graphic design by Shahrokh Heidari",
+      "alt": "Persian typography design",
       "description": "",
       "featured": false,
       "verified": false,
@@ -4767,14 +4774,14 @@
     {
       "id": "design-img-5633",
       "section": "design",
-      "category": "Advertising",
-      "title": "",
+      "category": "Character Design",
+      "title": "Character design for Domino's Pizza",
       "year": null,
       "image": "media/design/img-5633.jpg",
       "thumb": "media/design/thumbs/img-5633.jpg",
       "width": 1600,
       "height": 1305,
-      "alt": "Graphic design by Shahrokh Heidari",
+      "alt": "Character design and illustration for Domino's Pizza",
       "description": "",
       "featured": false,
       "verified": false,
@@ -4802,13 +4809,13 @@
       "id": "design-img-5657",
       "section": "design",
       "category": "Advertising",
-      "title": "",
+      "title": "Meraj Macaroni, outdoor advertising",
       "year": null,
       "image": "media/design/img-5657.jpg",
       "thumb": "media/design/thumbs/img-5657.jpg",
       "width": 1600,
       "height": 913,
-      "alt": "Graphic design by Shahrokh Heidari",
+      "alt": "Outdoor advertising design for Meraj Macaroni",
       "description": "",
       "featured": false,
       "verified": false,
@@ -6903,13 +6910,13 @@
       "id": "design-22bbb0de-c53d-463d-bc4d-dd921108742f",
       "section": "design",
       "category": "Digital & NFT",
-      "title": "",
+      "title": "Divskull",
       "year": null,
       "image": "media/design/22bbb0de-c53d-463d-bc4d-dd921108742f.jpg",
       "thumb": "media/design/thumbs/22bbb0de-c53d-463d-bc4d-dd921108742f.jpg",
       "width": 1505,
       "height": 885,
-      "alt": "Graphic design by Shahrokh Heidari",
+      "alt": "Divskull, a generative NFT collection of profile pictures",
       "description": "",
       "featured": false,
       "verified": false,
@@ -8546,7 +8553,9 @@
     ],
     "design": [
       "Poster Design",
+      "Character Design",
       "Advertising",
+      "Typography",
       "Digital & NFT",
       "Exhibition Graphics"
     ],
