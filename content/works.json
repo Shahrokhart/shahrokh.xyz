@@ -8523,23 +8523,6 @@
       "source_file": "IMG_0668.jpeg"
     },
     {
-      "id": "studio-img-2062",
-      "section": "studio",
-      "category": "Sketches",
-      "title": "",
-      "year": null,
-      "image": "media/studio/img-2062.jpg",
-      "thumb": "media/studio/thumbs/img-2062.jpg",
-      "width": 1350,
-      "height": 1800,
-      "alt": "Sketch by Shahrokh Heidari",
-      "description": "",
-      "featured": false,
-      "verified": false,
-      "approved": true,
-      "source_file": "IMG_2062.jpeg"
-    },
-    {
       "id": "studio-img-2063",
       "section": "studio",
       "category": "Sketches",
@@ -8611,9 +8594,10 @@
       "Visual Stories"
     ],
     "video": [
-      "Behind the Scenes",
+      "Animation",
+      "Process",
       "Sketch to Final",
-      "Time-lapse"
+      "Behind the Scenes"
     ],
     "design": [
       "Poster Design",
