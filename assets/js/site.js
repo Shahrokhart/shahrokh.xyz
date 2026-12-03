@@ -57,7 +57,7 @@ const live = (arc) => works.filter(w => w.approved !== false && (arc || !w.archi
 
 function renderCounts(){
   document.querySelectorAll("[data-count]").forEach(el => {
-    const n = live().filter(w => w.section === el.dataset.count).length;
+    const n = live().filter(w => w.section === el.dataset.count || (w.also || []).includes(el.dataset.count)).length;
     el.textContent = n ? `${n} ${t("works")}` : t("soon_n");
   });
 }
@@ -66,7 +66,7 @@ let mode = "grid", cat = null, shown = [];
 function renderWorks(){
   const box = document.getElementById("works"); if (!box) return;
   const sec = box.dataset.section;
-  const list = live(sec === "*").filter(w => sec === "*" || w.section === sec).sort((a,b) => (b.year||0) - (a.year||0));
+  const list = live(sec === "*").filter(w => sec === "*" || w.section === sec || (w.also || []).includes(sec)).sort((a,b) => (b.year||0) - (a.year||0));
   const empty = document.getElementById("empty"), bar = document.querySelector(".toolbar");
   if (empty) empty.hidden = list.length > 0;
   if (bar) bar.hidden = list.length === 0;
