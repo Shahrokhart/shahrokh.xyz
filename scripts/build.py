@@ -157,6 +157,34 @@ def home():
     write("index.html", body)
 
 
+
+MORE = {
+    "editorial-cartoons": [("Instagram", "Editorial Cartoons"), ("X", "Editorial and Professional Activity")],
+    "illustration": [("Instagram", "Editorial Cartoons")],
+    "press": [("X", "Editorial and Professional Activity"), ("Instagram", "Editorial Cartoons")],
+    "design": [("Behance", "Graphic Design"), ("Instagram", "Graphic Design")],
+    "logos": [("Behance", "Graphic Design"), ("Instagram", "Graphic Design")],
+    "covers": [("Behance", "Graphic Design"), ("Instagram", "Graphic Design")],
+    "photography": [("Instagram", "Photography")],
+    "studio": [("YouTube", "Process and Animation")],
+    "video": [("YouTube", "Process and Animation")],
+    "exhibitions": [("X", "Editorial and Professional Activity")],
+}
+
+
+def more_links(slug):
+    import json as _j
+    soc = _j.load(open(ROOT / "content" / "site.json", encoding="utf-8")).get("social", [])
+    out = []
+    for plat, cat in MORE.get(slug, []):
+        for x in soc:
+            if x.get("platform") == plat and x.get("category") == cat and x.get("url"):
+                out.append(f'<a href="{E(x["url"])}" target="_blank" rel="noopener">{E(plat)} <span>{E(cat)}</span> ↗</a>')
+    if not out:
+        return ""
+    return '<aside class="more"><p>See more</p><div>' + "".join(out) + "</div></aside>"
+
+
 def section(slug, label, desc, cats):
     p = "../"
     catlist = "".join(f"<li>{E(c)}</li>" for c in cats)
@@ -176,6 +204,7 @@ def section(slug, label, desc, cats):
 <p data-i18n="empty.p">This section will show its works as they are published. It is organised into:</p>
 <ul class="cats">{catlist}</ul>
 </div>
+{more_links(slug)}
 </main>
 """
     body += footer(p)
