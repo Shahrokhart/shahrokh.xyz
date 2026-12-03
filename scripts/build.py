@@ -26,6 +26,7 @@ SECTIONS = [
         "International Politics", "Human Rights", "Freedom of Expression",
         "Social Issues", "War and Peace", "Environment", "Migration",
         "Technology", "Economy", "Culture"]),
+    ("press", "Press", "Cartoons as published in Courrier International, Moyen-Orient and other titles.", ["Courrier International", "Moyen-Orient", "Press"]),
     ("covers", "Covers", "Works published as book, magazine and festival covers.", [
         "Book Covers", "Magazine Covers", "Festival Catalogues"]),
     ("photography", "Photography", "Documentary, street and portrait series.", [
@@ -49,7 +50,6 @@ SECTIONS = [
 EXTRA = [("about", "About"), ("contact", "Contact")]
 SECONDARY = [("archive", "Archive", "Every work in one searchable index."),
              ("journal", "Journal", "News, notes and articles."),
-             ("press", "Press", "Cartoons as published in Courrier International, Moyen-Orient and other titles."),
              ("licensing", "Licensing", "Editorial and commercial image licensing.")]
 
 E = html.escape
