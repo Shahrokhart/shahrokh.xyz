@@ -194,3 +194,10 @@ figcaption span{color:var(--mute);white-space:nowrap}
 @media(max-width:560px){.grid:not(.spread):has(> figure.vid){grid-template-columns:minmax(0,1fr)}}
 /* filter: a plain button under the title instead of a tab floating over the images */
 .ftab{position:static;transform:none;writing-mode:horizontal-tb;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;margin:0 0 clamp(24px,3vw,40px);font-size:14px;min-height:40px;border-radius:0}
+/* larger events: one big photo, two beside it, then rows of three */
+.grid.spread.n4{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.spread.n4 figure:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:700px){.grid.spread.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.spread.n4 figure:first-child{grid-column:1/-1;grid-row:auto}.grid.spread.n4 img{aspect-ratio:1/1}.grid.spread.n4 figure:first-child img{aspect-ratio:4/3}}
+.grid.spread.n4.r2 figure:last-child{grid-column:span 2}
+.grid.spread.n4.r1 figure:last-child{grid-column:span 3}
+@media(max-width:700px){.grid.spread.n4.r1 figure:last-child,.grid.spread.n4.r2 figure:last-child{grid-column:auto}.grid.spread.n4.m1 figure:last-child{grid-column:1/-1}.grid.spread.n4.m1 figure:last-child img{aspect-ratio:4/3}}

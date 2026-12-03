@@ -3427,7 +3427,7 @@
       "approved": true,
       "source_file": "0ad12486-0d12-4e14-b3d6-4c43f6bccf48.jpeg",
       "_category_note": "Assigned by Claude from the image; please check.",
-      "archived": true
+      "rank": 1
     },
     {
       "id": "exhibitions-0dd5f96b-6b66-42f4-bd55-533709be6b7f",
@@ -3465,7 +3465,7 @@
       "approved": true,
       "source_file": "36873B3D-DF0B-4D42-9155-27F0F9B48D1D.jpeg",
       "_category_note": "Assigned by Claude from the image; please check.",
-      "rank": 2
+      "rank": 4
     },
     {
       "id": "exhibitions-49cf8da2-3620-4422-beef-ca6f1530c394",
@@ -3560,7 +3560,7 @@
       "approved": true,
       "source_file": "IMG_2620.jpeg",
       "_category_note": "Assigned by Claude from the image; please check.",
-      "archived": true
+      "rank": 2
     },
     {
       "id": "exhibitions-img-2622",
@@ -3598,7 +3598,7 @@
       "approved": true,
       "source_file": "IMG_2623.jpeg",
       "_category_note": "Assigned by Claude from the image; please check.",
-      "archived": true
+      "rank": 5
     },
     {
       "id": "exhibitions-img-2682",
@@ -3636,7 +3636,7 @@
       "approved": true,
       "source_file": "IMG_9028.jpeg",
       "_category_note": "Assigned by Claude from the image; please check.",
-      "archived": true
+      "rank": 6
     },
     {
       "id": "exhibitions-d608c487-50c5-4f8c-bedf-b9921e97fced",
@@ -3845,7 +3845,7 @@
       "approved": true,
       "source_file": "IMG_1945.jpeg",
       "_category_note": "Assigned by Claude from the image; please check.",
-      "archived": true
+      "rank": 3
     },
     {
       "id": "exhibitions-img-1946",
@@ -6120,7 +6120,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_0061.jpeg",
-      "archived": true
+      "rank": 7
     },
     {
       "id": "exhibitions-img-0082",
@@ -6336,7 +6336,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_6700.jpeg",
-      "archived": true
+      "rank": 8
     },
     {
       "id": "exhibitions-img-6754",
@@ -6372,7 +6372,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_6904.jpeg",
-      "rank": 1
+      "rank": 3
     },
     {
       "id": "exhibitions-img-6060",
@@ -6462,7 +6462,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_3530.jpeg",
-      "archived": true
+      "rank": 4
     },
     {
       "id": "exhibitions-img-3531",
@@ -6660,7 +6660,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_6866.jpeg",
-      "archived": true
+      "rank": 3
     },
     {
       "id": "exhibitions-img-8021",
@@ -6678,7 +6678,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_8021.jpeg",
-      "archived": true
+      "rank": 1
     },
     {
       "id": "exhibitions-img-8138",
@@ -6786,7 +6786,7 @@
       "verified": false,
       "approved": true,
       "source_file": "ISIMG-924237.jpeg",
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "exhibitions-isimg-927910",
@@ -6804,7 +6804,7 @@
       "verified": false,
       "approved": true,
       "source_file": "ISIMG-927910.jpeg",
-      "archived": true
+      "rank": 5
     },
     {
       "id": "studio-6f6a5bac-eb69-44f4-ac9f-0e0b02f2d31f",
@@ -7670,7 +7670,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_8146.jpeg",
-      "rank": 2
+      "archived": true
     },
     {
       "id": "exhibitions-img-8147",
@@ -7724,7 +7724,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_8158.jpeg",
-      "archived": true
+      "rank": 4
     },
     {
       "id": "exhibitions-img-8162",
@@ -7850,7 +7850,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_8246.jpeg",
-      "archived": true
+      "rank": 1
     },
     {
       "id": "exhibitions-img-8257",
@@ -7904,7 +7904,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_8264.jpeg",
-      "archived": true
+      "rank": 3
     },
     {
       "id": "exhibitions-img-8330",
@@ -7976,7 +7976,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_8376.jpeg",
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "exhibitions-img-8398",
@@ -8156,7 +8156,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_5806.jpeg",
-      "archived": true
+      "rank": 4
     },
     {
       "id": "exhibitions-img-5811",
@@ -8192,7 +8192,7 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_7061.jpeg",
-      "archived": true
+      "rank": 6
     },
     {
       "id": "studio-23bb6fd6-2e08-42ea-bab6-64c3b6f070ae",
