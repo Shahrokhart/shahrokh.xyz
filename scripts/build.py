@@ -283,16 +283,26 @@ def contact():
              "Art Direction", "Photography", "Artwork Purchase", "Exhibition Invitation",
              "Gallery Collaboration", "Image Licensing", "Press Interview", "Workshop", "General Inquiry"]
     opts = "".join(f'<option value="{E(k)}">{E(k)}</option>' for k in kinds)
-    action = json.load(open(ROOT / "content" / "site.json", encoding="utf-8")).get("form_action", "")
+    _s = json.load(open(ROOT / "content" / "site.json", encoding="utf-8"))
+    if _s.get("web3forms_key"):
+        action = "https://api.web3forms.com/submit"
+        hidden = (f'<input type="hidden" name="access_key" value="{E(_s["web3forms_key"])}">'
+                  '<input type="hidden" name="subject" value="New message from shahrokh.xyz">'
+                  '<input type="hidden" name="from_name" value="shahrokh.xyz">'
+                  '<input type="hidden" name="redirect" value="https://shahrokh.xyz/contact/?sent=1">'
+                  '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">')
+    else:
+        action = _s.get("form_action", "")
+        hidden = ('<input type="hidden" name="_subject" value="New message from shahrokh.xyz">'
+                  '<input type="hidden" name="_template" value="table">'
+                  '<input type="hidden" name="_next" value="https://shahrokh.xyz/contact/?sent=1">'
+                  '<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">')
     body = head("Contact — Shahrokh Heidari", "Commissions and collaborations.", p) + header(p, "contact")
     body += f"""<main id="main" class="wrap">
 <div class="page-head"><h1 data-i18n="nav.contact">Contact</h1><p data-i18n="desc.contact">Commissions and collaborations.</p></div>
 <div class="contact-grid">
 <form class="cform" id="cform" action="{E(action)}" method="POST">
-<input type="hidden" name="_subject" value="New message from shahrokh.xyz">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="https://shahrokh.xyz/contact/?sent=1">
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+{hidden}
 <p class="sent" id="sent" hidden>Thank you — your message has been sent. I will reply as soon as I can.</p>
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
