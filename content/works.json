@@ -3055,7 +3055,8 @@
       "verified": false,
       "approved": true,
       "source_file": "sardin_morris_escher.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "illustration-shahrokh-heidari-france-health-award02mu",
@@ -3073,7 +3074,8 @@
       "verified": false,
       "approved": true,
       "source_file": "SHAHROKH_HEIDARI-FRANCE-Health_Award02music-health.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "illustration-ama-lia-rodrigues",
@@ -4396,13 +4398,13 @@
       "id": "illustration-img-5626",
       "section": "illustration",
       "category": "Advertising Illustration",
-      "title": "",
+      "title": "Christmas Card",
       "year": null,
       "image": "media/illustration/img-5626.jpg",
       "thumb": "media/illustration/thumbs/img-5626.jpg",
       "width": 1600,
       "height": 1153,
-      "alt": "Advertising illustration by Shahrokh Heidari",
+      "alt": "Christmas card illustration",
       "description": "",
       "featured": false,
       "verified": false,
@@ -7210,7 +7212,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_5204.jpeg"
+      "source_file": "IMG_5204.jpeg",
+      "archived": true
     },
     {
       "id": "illustration-0c0378ae-4276-41a9-863f-298dbee35204",
@@ -7227,7 +7230,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "0C0378AE-4276-41A9-863F-298DBEE35204.jpeg"
+      "source_file": "0C0378AE-4276-41A9-863F-298DBEE35204.jpeg",
+      "archived": true
     },
     {
       "id": "illustration-img-0518",
@@ -7244,7 +7248,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_0518.jpeg"
+      "source_file": "IMG_0518.jpeg",
+      "archived": true
     },
     {
       "id": "illustration-img-0525",
