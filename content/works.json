@@ -1601,7 +1601,8 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_7383.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-8760",
@@ -1619,7 +1620,8 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_8760.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-9959",
@@ -1637,7 +1639,8 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_9959.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-jelighe-zard",
@@ -1673,7 +1676,8 @@
       "verified": false,
       "approved": true,
       "source_file": "justice_for_criminals.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-khamenei-speech",
@@ -1691,7 +1695,8 @@
       "verified": false,
       "approved": true,
       "source_file": "khamenei_speech.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-nafare-panzdahom-copy",
@@ -1709,7 +1714,8 @@
       "verified": false,
       "approved": true,
       "source_file": "nafare_panzdahom_copy.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-opening-ceremony-copy",
@@ -1747,7 +1753,8 @@
       "verified": false,
       "approved": true,
       "source_file": "peiople_anger.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-poshak",
@@ -1765,7 +1772,8 @@
       "verified": false,
       "approved": true,
       "source_file": "poshak.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-rafsanjani",
@@ -1855,7 +1863,8 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_2215.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-4467",
@@ -1963,7 +1972,8 @@
       "verified": false,
       "approved": true,
       "source_file": "IMG_9585.jpeg",
-      "_category_note": "Assigned by Claude from the image; please check."
+      "_category_note": "Assigned by Claude from the image; please check.",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-la-polygamie-en-iran",
@@ -4890,7 +4900,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_2443.jpeg"
+      "source_file": "IMG_2443.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-2453",
@@ -4941,7 +4952,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_2592.jpeg"
+      "source_file": "IMG_2592.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-2753",
@@ -4958,7 +4970,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_2753.jpeg"
+      "source_file": "IMG_2753.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-2864",
@@ -4975,7 +4988,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_2864.jpeg"
+      "source_file": "IMG_2864.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-4355",
@@ -5009,7 +5023,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_5929.jpeg"
+      "source_file": "IMG_5929.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-8140",
@@ -7164,16 +7179,16 @@
       "source_file": "IMG_0616.jpeg"
     },
     {
-      "id": "editorial-cartoons-img-0677",
-      "section": "editorial-cartoons",
+      "id": "illustration-img-0677",
+      "section": "illustration",
       "category": "Human Rights",
       "title": "",
       "year": null,
-      "image": "media/editorial-cartoons/img-0677.jpg",
-      "thumb": "media/editorial-cartoons/thumbs/img-0677.jpg",
+      "image": "media/illustration/img-0677.jpg",
+      "thumb": "media/illustration/thumbs/img-0677.jpg",
       "width": 1273,
       "height": 1800,
-      "alt": "Editorial cartoon by Shahrokh Heidari",
+      "alt": "Illustration of a woman's eyes above a starry blue veil with a crescent moon",
       "description": "",
       "featured": false,
       "verified": false,
@@ -7300,7 +7315,8 @@
       "featured": false,
       "verified": false,
       "approved": true,
-      "source_file": "IMG_8027.jpeg"
+      "source_file": "IMG_8027.jpeg",
+      "archived": true
     },
     {
       "id": "editorial-cartoons-img-9247",
