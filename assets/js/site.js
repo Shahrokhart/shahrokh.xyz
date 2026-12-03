@@ -62,7 +62,7 @@ function renderCounts(){
   });
 }
 
-let mode = "grid", cat = null, shown = [];
+let mode = "grid", cat = null, shown = [], catNotes = {};
 function renderWorks(){
   const box = document.getElementById("works"); if (!box) return;
   const sec = box.dataset.section;
@@ -88,7 +88,7 @@ function renderWorks(){
     const ytSrc = u => ytId(u) ? `https://www.youtube-nocookie.com/embed/${ytId(u)}` : (ytList(u) ? `https://www.youtube-nocookie.com/embed/videoseries?list=${ytList(u)}` : null);
     const fig = w => { if (w.youtube && ytSrc(w.youtube)) return `<figure class="wide vid yt"><div class="yt-frame"><iframe src="${ytSrc(w.youtube)}" title="${esc(pick(w.title) || "Video")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${pick(w.title) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; if (w.video) return `<figure class="${orient(w) ? "wide" : "tall"} vid"><video src="${esc(root + w.video)}" ${w.thumb ? `poster="${esc(root + w.thumb)}"` : ""} controls playsinline preload="metadata"></video>${pick(w.title) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; const k = i++; return `<figure class="${orient(w) ? "wide" : "tall"}"><button type="button" data-i="${k}" aria-label="${esc(titleOf(w))}"><img src="${esc(root + (w.thumb || w.image))}" ${w.width ? `width="${+w.width}" height="${+w.height}"` : ""} alt="${esc(pick(w.alt) || pick(w.title))}" loading="lazy" decoding="async"></button>${(pick(w.title) || w.year) ? `<figcaption><strong>${esc(pick(w.title))}</strong><span>${esc(w.year ?? "")}</span></figcaption>` : ""}</figure>`; };
   box.innerHTML = mode === "grid"
-    ? groups.map(g => `<section class="group">${g.c && groups.length > 1 ? `<h2 class="grp">${esc(g.c)} <span>${g.items.length}</span></h2>` : ""}<div class="grid${spread ? " spread n" + Math.min(g.items.length, 4) + (g.items.length > 3 ? " r" + ((g.items.length - 3) % 3) : "") + ((g.items.length - 1) % 2 ? " m1" : "") : ""}">${g.items.map(fig).join("")}</div></section>`).join("")
+    ? groups.map(g => `<section class="group">${g.c && groups.length > 1 ? `<h2 class="grp">${esc(g.c)} <span>${g.items.length}</span></h2>` : ""}${(catNotes[sec] || {})[g.c] ? `<p class="grp-note">${esc(catNotes[sec][g.c])}</p>` : ""}<div class="grid${spread ? " spread n" + Math.min(g.items.length, 4) + (g.items.length > 3 ? " r" + ((g.items.length - 3) % 3) : "") + ((g.items.length - 1) % 2 ? " m1" : "") : ""}">${g.items.map(fig).join("")}</div></section>`).join("")
     : `<ol class="list">${shown.map((w,k) => `<li><a href="#" data-i="${k}">${esc(titleOf(w))}</a><span>${esc(w.category || "")}</span><span>${esc(w.year ?? "")}</span></li>`).join("")}</ol>`;
 }
 
@@ -133,5 +133,5 @@ document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date
 Promise.all([
   fetch(root + "content/site.json").then(r => r.json()).catch(() => null),
   fetch(root + "content/works.json").then(r => r.json()).catch(() => ({items: []}))
-]).then(([s, w]) => { site = s; works = (w && w.items) || []; catOrder = (w && w.category_order) || {}; render(); });
+]).then(([s, w]) => { site = s; works = (w && w.items) || []; catOrder = (w && w.category_order) || {}; catNotes = (w && w.category_notes) || {}; render(); });
 }
