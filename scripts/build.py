@@ -11,11 +11,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Sections, in menu order. Categories come from the master sitemap.
 SECTIONS = [
-    ("design", "Design", "Identities, posters, books and print.", [
+    ("design", "Design", "Posters, advertising and print.", [
         "Visual Identity", "Logo and Logotype", "Poster Design", "Book Design",
         "Book and Magazine Covers", "Editorial Design", "Catalogues", "Brochures",
         "Packaging", "Typography", "Advertising", "Art Direction",
         "Exhibition Graphics", "Print Design"]),
+    ("logos", "Logos", "Logo design, from hand-drawn studies to final marks.", ["Logo Design", "Hand-drawn Studies"]),
     ("illustration", "Illustration", "Conceptual cartoons, drawings and visual humour.", [
         "Conceptual Illustration", "Visual Humor", "Conceptual Cartoons",
         "Non-political Cartoons", "Personal Artworks", "Hand-drawn Illustrations",
